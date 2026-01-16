@@ -1,0 +1,88 @@
+// Types for the application
+
+export interface User {
+    id: string;
+    name: string;
+    email: string;
+    avatar?: string;
+    bio?: string;
+}
+
+export interface Group {
+    id: string;
+    name: string;
+    description: string;
+    image?: string;
+    members: string[]; // User IDs
+    createdAt: Date;
+    ownerId: string;
+}
+
+export interface Attraction {
+    id: string;
+    name: string;
+    description: string;
+    category: string;
+    location: string;
+    images: string[];
+    rating: number;
+    priceRange: string; // e.g., "$", "$$", "$$$"
+    operatingHours?: string;
+    features: string[];
+}
+
+export interface Idea {
+    id: string;
+    groupId: string;
+    attractionId?: string;
+    customName?: string;
+    customDescription?: string;
+    suggestedBy: string; // User ID
+    votes: string[]; // User IDs who voted
+    comments: Comment[];
+    createdAt: Date;
+    status: "suggested" | "planned" | "completed";
+}
+
+export interface Comment {
+    id: string;
+    userId: string;
+    text: string;
+    createdAt: Date;
+}
+
+export interface Activity {
+    id: string;
+    groupId: string;
+    attractionId: string;
+    date: Date;
+    status: "planned" | "completed" | "cancelled";
+    attendees: string[]; // User IDs
+    notes?: string;
+    photos: Photo[];
+    createdAt: Date;
+}
+
+export interface Photo {
+    id: string;
+    url: string;
+    caption?: string;
+    uploadedBy: string; // User ID
+    uploadedAt: Date;
+}
+
+export interface Badge {
+    id: string;
+    name: string;
+    description: string;
+    icon: string;
+    earnedAt?: Date;
+}
+
+export interface UserStats {
+    userId: string;
+    groupsJoined: number;
+    activitiesAttended: number;
+    photosShared: number;
+    badges: Badge[];
+}
