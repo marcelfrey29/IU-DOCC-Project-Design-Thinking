@@ -67,7 +67,7 @@ const initialState: AppState = {
       category: "Adventure",
       location: "Seattle, WA",
       images: [
-        "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800",
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%23f97316'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='32' fill='white'%3EAdventure Park%3C/text%3E%3C/svg%3E",
       ],
       rating: 4.8,
       priceRange: "$$",
@@ -82,7 +82,7 @@ const initialState: AppState = {
       category: "Museum",
       location: "Seattle, WA",
       images: [
-        "https://images.unsplash.com/photo-1564399579883-451a5d44ec08?w=800",
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%236366f1'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='32' fill='white'%3EArt Museum%3C/text%3E%3C/svg%3E",
       ],
       rating: 4.6,
       priceRange: "$",
@@ -97,7 +97,7 @@ const initialState: AppState = {
       category: "Zoo",
       location: "Seattle, WA",
       images: [
-        "https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=800",
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%2310b981'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='32' fill='white'%3EWoodland Zoo%3C/text%3E%3C/svg%3E",
       ],
       rating: 4.7,
       priceRange: "$$",
@@ -112,7 +112,7 @@ const initialState: AppState = {
       category: "Food & Culture",
       location: "Seattle, WA",
       images: [
-        "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=800",
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%23ec4899'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='32' fill='white'%3EPike Place Market%3C/text%3E%3C/svg%3E",
       ],
       rating: 4.9,
       priceRange: "$",
@@ -127,7 +127,7 @@ const initialState: AppState = {
       category: "Entertainment",
       location: "Seattle, WA",
       images: [
-        "https://images.unsplash.com/photo-1581573299071-b4206095311c?w=800",
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%238b5cf6'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='32' fill='white'%3EEscape Room%3C/text%3E%3C/svg%3E",
       ],
       rating: 4.7,
       priceRange: "$$",
@@ -142,7 +142,7 @@ const initialState: AppState = {
       category: "Adventure",
       location: "Portland, OR",
       images: [
-        "https://images.unsplash.com/photo-1522163182402-834f871fd851?w=800",
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%23f59e0b'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='32' fill='white'%3EClimbing Gym%3C/text%3E%3C/svg%3E",
       ],
       rating: 4.5,
       priceRange: "$$",
@@ -157,7 +157,7 @@ const initialState: AppState = {
       category: "Museum",
       location: "Seattle, WA",
       images: [
-        "https://images.unsplash.com/photo-1581092160562-40aa08e78837?w=800",
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%2314b8a6'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='32' fill='white'%3EScience Center%3C/text%3E%3C/svg%3E",
       ],
       rating: 4.6,
       priceRange: "$",
@@ -172,7 +172,7 @@ const initialState: AppState = {
       category: "Food & Culture",
       location: "Portland, OR",
       images: [
-        "https://images.unsplash.com/photo-1532634922-8fe0b757fb13?w=800",
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%23ef4444'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='32' fill='white'%3EBrewery Tour%3C/text%3E%3C/svg%3E",
       ],
       rating: 4.8,
       priceRange: "$$",
@@ -187,7 +187,7 @@ const initialState: AppState = {
       category: "Entertainment",
       location: "Seattle, WA",
       images: [
-        "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800",
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%23a855f7'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='32' fill='white'%3EMusic Festival%3C/text%3E%3C/svg%3E",
       ],
       rating: 4.7,
       priceRange: "$$$",
@@ -202,7 +202,7 @@ const initialState: AppState = {
       category: "Adventure",
       location: "Seattle, WA",
       images: [
-        "https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=800",
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect width='800' height='400' fill='%2306b6d4'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='32' fill='white'%3EKayaking%3C/text%3E%3C/svg%3E",
       ],
       rating: 4.9,
       priceRange: "$$",
