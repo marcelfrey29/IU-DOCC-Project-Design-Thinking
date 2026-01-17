@@ -1,10 +1,330 @@
+"use client";
+
+import { useApp } from "@/contexts/app-context";
+import { Attraction } from "@/types/app";
+import { Button } from "@heroui/button";
+import { Card, CardBody, CardFooter, CardHeader } from "@heroui/card";
+import { Input } from "@heroui/input";
+import { Image } from "@heroui/image";
+import {
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+  useDisclosure,
+} from "@heroui/modal";
+import { Select, SelectItem } from "@heroui/select";
+import { Chip } from "@heroui/chip";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  FilterIcon,
+  HeartFilledIcon,
+  HeartIcon,
+  PlusCircleIcon,
+  SearchIcon,
+} from "@/components/icons";
+
 export default function ActivitiesPage() {
+  const { state, setState } = useApp();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [filteredAttractions, setFilteredAttractions] = useState<Attraction[]>(
+    [],
+  );
+  const [displayedAttractions, setDisplayedAttractions] = useState<
+    Attraction[]
+  >([]);
+  const [itemsToShow, setItemsToShow] = useState(5);
+  const { isOpen, onOpen, onClose } = useDisclosure();
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+
+  // Filter states
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedRegion, setSelectedRegion] = useState("");
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+
+  // Get unique categories and regions - memoized for performance
+  const categories = useMemo(
+    () => Array.from(new Set(state.attractions.map((a) => a.category))),
+    [state.attractions],
+  );
+  const regions = useMemo(
+    () => Array.from(new Set(state.attractions.map((a) => a.location))),
+    [state.attractions],
+  );
+
+  // Apply filters
+  useEffect(() => {
+    let filtered = state.attractions;
+
+    // Search filter
+    if (searchQuery) {
+      filtered = filtered.filter(
+        (attraction) =>
+          attraction.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          attraction.description
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase()) ||
+          attraction.category.toLowerCase().includes(searchQuery.toLowerCase()),
+      );
+    }
+
+    // Category filter
+    if (selectedCategory) {
+      filtered = filtered.filter((a) => a.category === selectedCategory);
+    }
+
+    // Region filter
+    if (selectedRegion) {
+      filtered = filtered.filter((a) => a.location === selectedRegion);
+    }
+
+    // Favorites filter
+    if (showFavoritesOnly) {
+      filtered = filtered.filter((a) =>
+        state.favoriteAttractions.includes(a.id),
+      );
+    }
+
+    setFilteredAttractions(filtered);
+  }, [
+    searchQuery,
+    selectedCategory,
+    selectedRegion,
+    showFavoritesOnly,
+    state.attractions,
+    state.favoriteAttractions,
+  ]);
+
+  // Infinite scroll implementation using Intersection Observer
+  useEffect(() => {
+    setDisplayedAttractions(filteredAttractions.slice(0, itemsToShow));
+  }, [filteredAttractions, itemsToShow]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (
+          entries[0].isIntersecting &&
+          itemsToShow < filteredAttractions.length
+        ) {
+          setItemsToShow((prev) => prev + 5);
+        }
+      },
+      { threshold: 0.1 },
+    );
+
+    if (loadMoreRef.current) {
+      observer.observe(loadMoreRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, [itemsToShow, filteredAttractions.length]);
+
+  const toggleFavorite = (attractionId: string) => {
+    setState((prev) => {
+      const isFavorite = prev.favoriteAttractions.includes(attractionId);
+      return {
+        ...prev,
+        favoriteAttractions: isFavorite
+          ? prev.favoriteAttractions.filter((id) => id !== attractionId)
+          : [...prev.favoriteAttractions, attractionId],
+      };
+    });
+  };
+
+  const addToGroupIdeaStore = (attractionId: string) => {
+    // PROTOTYPE: Using alert for simplicity
+    // TODO: Replace with toast notification or modal in production
+    // In a real app, this would open a modal to select which group to add this to
+    alert(
+      `Adding to group idea store. In the full app, you would select which group to add this to.`,
+    );
+  };
+
+  const clearFilters = () => {
+    setSelectedCategory("");
+    setSelectedRegion("");
+    setShowFavoritesOnly(false);
+    onClose();
+  };
+
+  const hasActiveFilters =
+    selectedCategory || selectedRegion || showFavoritesOnly;
+
   return (
-    <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold">Activities</h1>
-      <p className="text-default-500">
-        Your planned activities will appear here.
-      </p>
+    <div className="flex flex-col gap-4 pb-4">
+      <div className="flex items-center gap-2">
+        <Input
+          classNames={{
+            base: "flex-1",
+            inputWrapper: "h-12",
+          }}
+          placeholder="Search activities..."
+          startContent={<SearchIcon className="text-default-400" size={20} />}
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+        />
+        <Button
+          isIconOnly
+          className="h-12 w-12"
+          color={hasActiveFilters ? "primary" : "default"}
+          variant={hasActiveFilters ? "solid" : "flat"}
+          onPress={onOpen}
+        >
+          <FilterIcon size={20} />
+        </Button>
+      </div>
+
+      {hasActiveFilters && (
+        <div className="flex gap-2 flex-wrap">
+          {selectedCategory && (
+            <Chip onClose={() => setSelectedCategory("")} variant="flat">
+              {selectedCategory}
+            </Chip>
+          )}
+          {selectedRegion && (
+            <Chip onClose={() => setSelectedRegion("")} variant="flat">
+              {selectedRegion}
+            </Chip>
+          )}
+          {showFavoritesOnly && (
+            <Chip onClose={() => setShowFavoritesOnly(false)} variant="flat">
+              Favorites
+            </Chip>
+          )}
+        </div>
+      )}
+
+      <div className="text-sm text-default-500">
+        {filteredAttractions.length === 0
+          ? "No activities found"
+          : `Showing ${displayedAttractions.length} of ${filteredAttractions.length} activities`}
+      </div>
+
+      <div className="flex flex-col gap-4">
+        {displayedAttractions.map((attraction) => {
+          const isFavorite = state.favoriteAttractions.includes(attraction.id);
+          return (
+            <Card key={attraction.id} className="w-full">
+              <CardHeader className="p-0">
+                <Link className="w-full" href={`/activities/${attraction.id}`}>
+                  <Image
+                    alt={attraction.name}
+                    className="object-cover w-full"
+                    src={attraction.images[0]}
+                  />
+                </Link>
+              </CardHeader>
+              <CardBody className="pb-2">
+                <Link href={`/activities/${attraction.id}`}>
+                  <h3 className="text-lg font-semibold mb-1">
+                    {attraction.name}
+                  </h3>
+                </Link>
+                <div className="flex items-center gap-2 mb-2">
+                  <Chip size="sm" variant="flat">
+                    {attraction.category}
+                  </Chip>
+                  <span className="text-sm text-default-500">
+                    {attraction.location}
+                  </span>
+                </div>
+                <p className="text-sm text-default-600 line-clamp-2">
+                  {attraction.description}
+                </p>
+              </CardBody>
+              <CardFooter className="pt-0 flex justify-end gap-2">
+                <Button
+                  isIconOnly
+                  color={isFavorite ? "danger" : "default"}
+                  size="sm"
+                  variant="light"
+                  onPress={() => toggleFavorite(attraction.id)}
+                >
+                  {isFavorite ? (
+                    <HeartFilledIcon size={20} />
+                  ) : (
+                    <HeartIcon size={20} />
+                  )}
+                </Button>
+                <Button
+                  isIconOnly
+                  color="primary"
+                  size="sm"
+                  variant="light"
+                  onPress={() => addToGroupIdeaStore(attraction.id)}
+                >
+                  <PlusCircleIcon size={20} />
+                </Button>
+              </CardFooter>
+            </Card>
+          );
+        })}
+      </div>
+
+      {itemsToShow < filteredAttractions.length && (
+        <div
+          ref={loadMoreRef}
+          className="text-center text-sm text-default-400 py-4"
+        >
+          Loading more activities...
+        </div>
+      )}
+
+      <Modal isOpen={isOpen} placement="bottom" onClose={onClose}>
+        <ModalContent>
+          <ModalHeader>Filter Activities</ModalHeader>
+          <ModalBody>
+            <Select
+              label="Category"
+              placeholder="All categories"
+              selectedKeys={selectedCategory ? [selectedCategory] : []}
+              onSelectionChange={(keys) => {
+                const selected = Array.from(keys)[0];
+                setSelectedCategory(selected ? String(selected) : "");
+              }}
+            >
+              {categories.map((category) => (
+                <SelectItem key={category} value={category}>
+                  {category}
+                </SelectItem>
+              ))}
+            </Select>
+            <Select
+              label="Region"
+              placeholder="All regions"
+              selectedKeys={selectedRegion ? [selectedRegion] : []}
+              onSelectionChange={(keys) => {
+                const selected = Array.from(keys)[0];
+                setSelectedRegion(selected ? String(selected) : "");
+              }}
+            >
+              {regions.map((region) => (
+                <SelectItem key={region} value={region}>
+                  {region}
+                </SelectItem>
+              ))}
+            </Select>
+            <Button
+              color={showFavoritesOnly ? "primary" : "default"}
+              variant={showFavoritesOnly ? "solid" : "flat"}
+              onPress={() => setShowFavoritesOnly(!showFavoritesOnly)}
+            >
+              {showFavoritesOnly ? "Showing Favorites" : "Show Favorites Only"}
+            </Button>
+          </ModalBody>
+          <ModalFooter>
+            <Button color="danger" variant="light" onPress={clearFilters}>
+              Clear All
+            </Button>
+            <Button color="primary" onPress={onClose}>
+              Apply Filters
+            </Button>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
     </div>
   );
 }
