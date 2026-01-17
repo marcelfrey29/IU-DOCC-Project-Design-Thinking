@@ -18,7 +18,8 @@ export default function GroupHomePage() {
     return (
       <div className="flex flex-col gap-4">
         <p className="text-default-500">
-          Gruppeninformationen können nicht geladen werden. Bitte versuche es erneut.
+          Gruppeninformationen können nicht geladen werden. Bitte versuche es
+          erneut.
         </p>
       </div>
     );

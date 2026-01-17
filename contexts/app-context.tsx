@@ -415,7 +415,75 @@ const initialState: AppState = {
       features: ["Indoor", "Familienfreundlich", "Bildung"],
     },
   ],
-  ideas: [],
+  ideas: [
+    // Custom idea 1 for Adventure Seekers
+    {
+      id: "idea-custom-1",
+      groupId: "group-1",
+      customName: "Hochseilgarten Schwarzwald",
+      customDescription:
+        "Ein aufregender Tag im Hochseilgarten mit verschiedenen Parcours in unterschiedlichen Höhen und Schwierigkeitsgraden.",
+      customCategory: "Sport",
+      customRegion: "Schwarzwald, Baden-Württemberg",
+      suggestedBy: "user-2",
+      votes: ["user-1", "user-2", "user-4"],
+      comments: [],
+      createdAt: new Date("2026-01-10"),
+      status: "suggested" as const,
+    },
+    // Custom idea 2 for Adventure Seekers
+    {
+      id: "idea-custom-2",
+      groupId: "group-1",
+      customName: "Rafting auf der Isar",
+      customDescription:
+        "Wildwasser-Rafting Tour auf der Isar. Perfekt für Adrenalin-Junkies und Teambuilding.",
+      customCategory: "Sport",
+      customRegion: "Bayern",
+      suggestedBy: "user-1",
+      votes: ["user-1", "user-5"],
+      comments: [],
+      createdAt: new Date("2026-01-12"),
+      status: "suggested" as const,
+    },
+    // Custom idea 3 for Adventure Seekers
+    {
+      id: "idea-custom-3",
+      groupId: "group-1",
+      customName: "Nachtwanderung Pfälzer Wald",
+      customDescription:
+        "Geführte Nachtwanderung durch den Pfälzer Wald mit Lagerfeuer und Sternenbeobachtung.",
+      customCategory: "Sport",
+      customRegion: "Pfälzerwald, Rheinland-Pfalz",
+      suggestedBy: "user-4",
+      votes: ["user-4"],
+      comments: [],
+      createdAt: new Date("2026-01-15"),
+      status: "suggested" as const,
+    },
+    // Catalog idea 1 for Adventure Seekers - Europa-Park
+    {
+      id: "idea-catalog-1",
+      groupId: "group-1",
+      attractionId: "attr-1",
+      suggestedBy: "user-5",
+      votes: ["user-1", "user-2", "user-5"],
+      comments: [],
+      createdAt: new Date("2026-01-14"),
+      status: "suggested" as const,
+    },
+    // Catalog idea 2 for Adventure Seekers - Kletterhalle Frankfurt
+    {
+      id: "idea-catalog-2",
+      groupId: "group-1",
+      attractionId: "attr-6",
+      suggestedBy: "user-2",
+      votes: ["user-2", "user-4"],
+      comments: [],
+      createdAt: new Date("2026-01-16"),
+      status: "suggested" as const,
+    },
+  ],
   activities: [],
   userStats: new Map(),
   favoriteAttractions: [],

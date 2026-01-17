@@ -54,7 +54,8 @@ export default function GroupsPage() {
         <Card>
           <CardBody>
             <p className="text-default-500 text-center py-4">
-              Du bist noch keiner Gruppe beigetreten. Erstelle eine, um loszulegen!
+              Du bist noch keiner Gruppe beigetreten. Erstelle eine, um
+              loszulegen!
             </p>
           </CardBody>
         </Card>
