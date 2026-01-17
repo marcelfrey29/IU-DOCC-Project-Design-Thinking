@@ -100,10 +100,11 @@ export function BottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-lg transition-colors min-w-[60px] ${isActive
+              className={`flex flex-col items-center justify-center gap-1 px-3 py-2 rounded-lg transition-colors min-w-[60px] ${
+                isActive
                   ? "text-primary"
                   : "text-default-500 hover:text-default-700"
-                }`}
+              }`}
             >
               <div className={isActive ? "scale-110" : ""}>{item.icon}</div>
               <span className="text-xs font-medium">{item.label}</span>
