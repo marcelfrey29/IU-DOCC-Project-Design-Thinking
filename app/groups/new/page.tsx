@@ -94,35 +94,35 @@ export default function NewGroupPage() {
             />
           </svg>
         </Button>
-        <h1 className="text-2xl font-bold">Create Group</h1>
+        <h1 className="text-2xl font-bold">Gruppe erstellen</h1>
       </div>
 
       <Card>
         <CardHeader>
-          <h2 className="text-lg font-semibold">Group Details</h2>
+          <h2 className="text-lg font-semibold">Gruppendetails</h2>
         </CardHeader>
         <CardBody>
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <Input
               isRequired
-              label="Group Name"
-              placeholder="Enter group name"
+              label="Gruppenname"
+              placeholder="Gruppennamen eingeben"
               value={name}
               onValueChange={setName}
             />
 
             <Textarea
               isRequired
-              label="Description"
-              placeholder="Describe your group"
+              label="Beschreibung"
+              placeholder="Beschreibe deine Gruppe"
               value={description}
               onValueChange={setDescription}
             />
 
             <Select
               isRequired
-              label="Group Type"
-              placeholder="Select a group type"
+              label="Gruppentyp"
+              placeholder="Wähle einen Gruppentyp"
               selectedKeys={type ? [type] : []}
               onSelectionChange={(keys) => {
                 const selected = Array.from(keys)[0] as string;
@@ -137,8 +137,8 @@ export default function NewGroupPage() {
             </Select>
 
             <Select
-              label="Invite Members"
-              placeholder="Select members to invite"
+              label="Mitglieder einladen"
+              placeholder="Wähle Mitglieder zum Einladen"
               selectionMode="multiple"
               selectedKeys={selectedMembers}
               onSelectionChange={handleMemberSelection}
@@ -152,14 +152,14 @@ export default function NewGroupPage() {
 
             <div className="flex gap-2 justify-end mt-2">
               <Button variant="light" onPress={() => router.back()}>
-                Cancel
+                Abbrechen
               </Button>
               <Button
                 color="primary"
                 type="submit"
                 isDisabled={!name || !description || !type}
               >
-                Create Group
+                Gruppe erstellen
               </Button>
             </div>
           </form>

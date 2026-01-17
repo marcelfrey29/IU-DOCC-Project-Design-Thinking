@@ -8,7 +8,7 @@ export default function IdeaStorePage() {
       <Card>
         <CardBody>
           <p className="text-default-500 text-center py-8">
-            Idea Store functionality will be implemented here.
+            Die Ideen-Funktionalität wird hier implementiert.
           </p>
         </CardBody>
       </Card>

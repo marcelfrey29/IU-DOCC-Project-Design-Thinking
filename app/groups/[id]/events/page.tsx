@@ -8,7 +8,7 @@ export default function EventsPage() {
       <Card>
         <CardBody>
           <p className="text-default-500 text-center py-8">
-            Events functionality will be implemented here.
+            Die Events-Funktionalität wird hier implementiert.
           </p>
         </CardBody>
       </Card>

@@ -1,11 +1,19 @@
 "use client";
 
+import {
+  FilterIcon,
+  HeartFilledIcon,
+  HeartIcon,
+  PlusCircleIcon,
+  SearchIcon,
+} from "@/components/icons";
 import { useApp } from "@/contexts/app-context";
 import { Attraction } from "@/types/app";
 import { Button } from "@heroui/button";
 import { Card, CardBody, CardFooter, CardHeader } from "@heroui/card";
-import { Input } from "@heroui/input";
+import { Chip } from "@heroui/chip";
 import { Image } from "@heroui/image";
+import { Input } from "@heroui/input";
 import {
   Modal,
   ModalBody,
@@ -15,16 +23,8 @@ import {
   useDisclosure,
 } from "@heroui/modal";
 import { Select, SelectItem } from "@heroui/select";
-import { Chip } from "@heroui/chip";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  FilterIcon,
-  HeartFilledIcon,
-  HeartIcon,
-  PlusCircleIcon,
-  SearchIcon,
-} from "@/components/icons";
 
 export default function ActivitiesPage() {
   const { state, setState } = useApp();
@@ -161,7 +161,7 @@ export default function ActivitiesPage() {
             base: "flex-1",
             inputWrapper: "h-12",
           }}
-          placeholder="Search activities..."
+          placeholder="Aktivitäten suchen..."
           startContent={<SearchIcon className="text-default-400" size={20} />}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
@@ -191,7 +191,7 @@ export default function ActivitiesPage() {
           )}
           {showFavoritesOnly && (
             <Chip onClose={() => setShowFavoritesOnly(false)} variant="flat">
-              Favorites
+              Favoriten
             </Chip>
           )}
         </div>
@@ -199,8 +199,8 @@ export default function ActivitiesPage() {
 
       <div className="text-sm text-default-500">
         {filteredAttractions.length === 0
-          ? "No activities found"
-          : `Showing ${displayedAttractions.length} of ${filteredAttractions.length} activities`}
+          ? "Keine Aktivitäten gefunden"
+          : `Zeige ${displayedAttractions.length} von ${filteredAttractions.length} Aktivitäten`}
       </div>
 
       <div className="flex flex-col gap-4">
@@ -269,17 +269,17 @@ export default function ActivitiesPage() {
           ref={loadMoreRef}
           className="text-center text-sm text-default-400 py-4"
         >
-          Loading more activities...
+          Weitere Aktivitäten werden geladen...
         </div>
       )}
 
       <Modal isOpen={isOpen} placement="bottom" onClose={onClose}>
         <ModalContent>
-          <ModalHeader>Filter Activities</ModalHeader>
+          <ModalHeader>Aktivitäten filtern</ModalHeader>
           <ModalBody>
             <Select
-              label="Category"
-              placeholder="All categories"
+              label="Kategorie"
+              placeholder="Alle Kategorien"
               selectedKeys={selectedCategory ? [selectedCategory] : []}
               onSelectionChange={(keys) => {
                 const selected = Array.from(keys)[0];
@@ -294,7 +294,7 @@ export default function ActivitiesPage() {
             </Select>
             <Select
               label="Region"
-              placeholder="All regions"
+              placeholder="Alle Regionen"
               selectedKeys={selectedRegion ? [selectedRegion] : []}
               onSelectionChange={(keys) => {
                 const selected = Array.from(keys)[0];
@@ -312,15 +312,15 @@ export default function ActivitiesPage() {
               variant={showFavoritesOnly ? "solid" : "flat"}
               onPress={() => setShowFavoritesOnly(!showFavoritesOnly)}
             >
-              {showFavoritesOnly ? "Showing Favorites" : "Show Favorites Only"}
+              {showFavoritesOnly ? "Zeige Favoriten" : "Nur Favoriten anzeigen"}
             </Button>
           </ModalBody>
           <ModalFooter>
             <Button color="danger" variant="light" onPress={clearFilters}>
-              Clear All
+              Alle löschen
             </Button>
             <Button color="primary" onPress={onClose}>
-              Apply Filters
+              Filter anwenden
             </Button>
           </ModalFooter>
         </ModalContent>

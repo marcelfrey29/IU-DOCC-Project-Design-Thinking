@@ -18,7 +18,7 @@ export default function GroupHomePage() {
     return (
       <div className="flex flex-col gap-4">
         <p className="text-default-500">
-          Unable to load group information. Please try again.
+          Gruppeninformationen können nicht geladen werden. Bitte versuche es erneut.
         </p>
       </div>
     );
@@ -30,7 +30,7 @@ export default function GroupHomePage() {
     <div className="flex flex-col gap-4">
       <Card>
         <CardBody>
-          <h2 className="text-lg font-semibold mb-2">About</h2>
+          <h2 className="text-lg font-semibold mb-2">Über</h2>
           <p className="text-default-600">{group.description}</p>
         </CardBody>
       </Card>
@@ -38,7 +38,7 @@ export default function GroupHomePage() {
       <Card>
         <CardBody>
           <h2 className="text-lg font-semibold mb-3">
-            Members ({members.length})
+            Mitglieder ({members.length})
           </h2>
           <div className="flex flex-col gap-2">
             {members.map((member) => (
@@ -55,7 +55,7 @@ export default function GroupHomePage() {
                 </div>
                 {member.id === group.ownerId && (
                   <Chip size="sm" color="primary" variant="flat">
-                    Owner
+                    Besitzer
                   </Chip>
                 )}
               </div>

@@ -21,9 +21,9 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
   if (!group) {
     return (
       <div className="flex flex-col gap-4">
-        <h1 className="text-2xl font-bold">Group not found</h1>
+        <h1 className="text-2xl font-bold">Gruppe nicht gefunden</h1>
         <Button color="primary" onPress={() => router.push("/groups")}>
-          Back to Groups
+          Zurück zu Gruppen
         </Button>
       </div>
     );
@@ -73,13 +73,13 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
       >
         <Tab
           key="home"
-          title="Home"
+          title="Start"
           as={Link}
           href={`/groups/${groupId}/home`}
         />
         <Tab
           key="idea-store"
-          title="Ideas"
+          title="Ideen"
           as={Link}
           href={`/groups/${groupId}/idea-store`}
         />
@@ -91,7 +91,7 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
         />
         <Tab
           key="settings"
-          title="Settings"
+          title="Einstellungen"
           as={Link}
           href={`/groups/${groupId}/settings`}
         />

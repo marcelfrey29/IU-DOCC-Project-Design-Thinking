@@ -12,6 +12,8 @@ The final application has two user perspectives: Users and Attraction Owners. Th
 The application is called **Group Companion** and should support user groups in planning and enjoying visits to attractions together.
 It's all about bringing people together in the real world. Users can create groups, invite friends, and collaboratively plan visits to attractions like amusement parks, museums, or festivals. Booking attractions is directly possible. In addition, the app allows the capturing of memories through photos and notes, which can be shared within the group. This can be used to look back on the experience and plan future visits.
 
+**The application will be tested in Germany, so the UI should be in German. All examples should also be located in Germany.**
+
 ### Key Features
 
 - **Group Management**: Users can create and manage groups, invite friends, and coordinate plans.

@@ -1,13 +1,5 @@
 "use client";
 
-import { useApp } from "@/contexts/app-context";
-import { Button } from "@heroui/button";
-import { Card, CardBody, CardHeader } from "@heroui/card";
-import { Chip } from "@heroui/chip";
-import { Divider } from "@heroui/divider";
-import { Image } from "@heroui/image";
-import Link from "next/link";
-import { useParams } from "next/navigation";
 import {
   BackIcon,
   HeartFilledIcon,
@@ -16,6 +8,13 @@ import {
   PlusCircleIcon,
   StarIcon,
 } from "@/components/icons";
+import { useApp } from "@/contexts/app-context";
+import { Button } from "@heroui/button";
+import { Chip } from "@heroui/chip";
+import { Divider } from "@heroui/divider";
+import { Image } from "@heroui/image";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 
 export default function ActivityDetailPage() {
   const { id } = useParams();
@@ -27,12 +26,12 @@ export default function ActivityDetailPage() {
   if (!attraction) {
     return (
       <div className="flex flex-col gap-4 items-center justify-center min-h-[50vh]">
-        <h1 className="text-2xl font-bold">Activity Not Found</h1>
+        <h1 className="text-2xl font-bold">Aktivität nicht gefunden</h1>
         <p className="text-default-500">
-          The activity you&apos;re looking for doesn&apos;t exist.
+          Die gesuchte Aktivität existiert nicht.
         </p>
         <Link href="/activities">
-          <Button color="primary">Back to Activities</Button>
+          <Button color="primary">Zurück zu Aktivitäten</Button>
         </Link>
       </div>
     );
@@ -129,7 +128,7 @@ export default function ActivityDetailPage() {
       <Divider />
 
       <div>
-        <h2 className="text-lg font-semibold mb-2">About</h2>
+        <h2 className="text-lg font-semibold mb-2">Über</h2>
         <p className="text-default-600">{attraction.description}</p>
       </div>
 
@@ -137,7 +136,7 @@ export default function ActivityDetailPage() {
         <>
           <Divider />
           <div>
-            <h2 className="text-lg font-semibold mb-2">Operating Hours</h2>
+            <h2 className="text-lg font-semibold mb-2">Öffnungszeiten</h2>
             <p className="text-default-600">{attraction.operatingHours}</p>
           </div>
         </>
@@ -147,7 +146,7 @@ export default function ActivityDetailPage() {
         <>
           <Divider />
           <div>
-            <h2 className="text-lg font-semibold mb-2">Features</h2>
+            <h2 className="text-lg font-semibold mb-2">Merkmale</h2>
             <div className="flex flex-wrap gap-2">
               {attraction.features.map((feature, index) => (
                 <Chip key={index} size="sm" variant="bordered">
@@ -163,14 +162,14 @@ export default function ActivityDetailPage() {
 
       <div className="flex gap-2">
         <Button className="flex-1" color="primary" onPress={bookActivity}>
-          Book Now
+          Jetzt buchen
         </Button>
         <Button
           className="flex-1"
           variant="bordered"
           onPress={addToGroupIdeaStore}
         >
-          Add to Ideas
+          Zu Ideen hinzufügen
         </Button>
       </div>
     </div>

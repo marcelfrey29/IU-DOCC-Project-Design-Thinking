@@ -8,7 +8,7 @@ export default function SettingsPage() {
       <Card>
         <CardBody>
           <p className="text-default-500 text-center py-8">
-            Settings functionality will be implemented here.
+            Die Einstellungen-Funktionalität wird hier implementiert.
           </p>
         </CardBody>
       </Card>

@@ -40,13 +40,13 @@ export default function GroupsPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold">Groups</h1>
+        <h1 className="text-2xl font-bold">Gruppen</h1>
         <Button
           color="primary"
           size="sm"
           onPress={() => router.push("/groups/new")}
         >
-          Create Group
+          Gruppe erstellen
         </Button>
       </div>
 
@@ -54,7 +54,7 @@ export default function GroupsPage() {
         <Card>
           <CardBody>
             <p className="text-default-500 text-center py-4">
-              You haven&apos;t joined any groups yet. Create one to get started!
+              Du bist noch keiner Gruppe beigetreten. Erstelle eine, um loszulegen!
             </p>
           </CardBody>
         </Card>
@@ -84,13 +84,13 @@ export default function GroupsPage() {
                   <div className="flex items-center gap-2 text-sm text-default-600">
                     <span>📅</span>
                     <span>
-                      Next event: {formatNextEvent(group.nextEventDate)}
+                      Nächstes Event: {formatNextEvent(group.nextEventDate)}
                     </span>
                   </div>
                 )}
                 <Chip size="sm" variant="flat">
                   {group.members.length}{" "}
-                  {group.members.length === 1 ? "member" : "members"}
+                  {group.members.length === 1 ? "Mitglied" : "Mitglieder"}
                 </Chip>
               </CardFooter>
             </Card>
