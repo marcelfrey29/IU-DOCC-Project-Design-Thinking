@@ -35,8 +35,8 @@ export default function NewGroupPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Generate a unique ID
-    const newGroupId = `group-${Date.now()}`;
+    // Generate a unique ID using crypto.randomUUID()
+    const newGroupId = crypto.randomUUID();
 
     // Create the new group
     const newGroup = {

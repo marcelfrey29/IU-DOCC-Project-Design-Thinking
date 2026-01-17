@@ -13,8 +13,15 @@ export default function GroupHomePage() {
 
   const group = state.groups.find((g) => g.id === groupId);
 
+  // If group not found, layout will handle the error display
   if (!group) {
-    return null;
+    return (
+      <div className="flex flex-col gap-4">
+        <p className="text-default-500">
+          Unable to load group information. Please try again.
+        </p>
+      </div>
+    );
   }
 
   const members = state.users.filter((user) => group.members.includes(user.id));
