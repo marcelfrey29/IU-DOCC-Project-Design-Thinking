@@ -74,7 +74,7 @@ Here are some example personas for the target users of the application. Keep in 
 
 - Role: Social Butterfly & Group Organizer
 - About: Katie is a social butterfly who is part of multiple groups that meet regularly.
-She's the planner in her circles but is getting tired of doing the same activities over and over, looking for ways to keep group outings fun and fresh.
+  She's the planner in her circles but is getting tired of doing the same activities over and over, looking for ways to keep group outings fun and fresh.
 - Goals
   - Discover and suggest new and exciting activities for group outings
   - Keep all her group meet-ups fun and engaging
@@ -126,7 +126,7 @@ The project uses the following technologies and tools:
 
 As this is a prototype, we use client-side rendering only. No backend or database is required; all data can be stored in-memory for the duration of the session. In addition, no authentication or user management is needed. Finally, no tests are required for this prototype.
 
-This projects uses a best-practice project setup with a clear folder structure, linting, and formatting. 
+This projects uses a best-practice project setup with a clear folder structure, linting, and formatting.
 
 ### Git Workflow
 
