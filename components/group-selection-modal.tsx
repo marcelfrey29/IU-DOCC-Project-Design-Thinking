@@ -40,7 +40,7 @@ export function GroupSelectionModal({
     setIsSubmitting(true);
 
     const newIdea = {
-      id: `idea-${Date.now()}`,
+      id: `idea-${crypto.randomUUID()}`,
       groupId: selectedGroupId,
       attractionId,
       suggestedBy: state.currentUser.id,

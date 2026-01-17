@@ -43,7 +43,7 @@ export default function NewIdeaPage() {
     setIsSubmitting(true);
 
     const newIdea = {
-      id: `idea-${Date.now()}`,
+      id: `idea-${crypto.randomUUID()}`,
       groupId,
       customName: name.trim(),
       customDescription: description.trim() || undefined,
