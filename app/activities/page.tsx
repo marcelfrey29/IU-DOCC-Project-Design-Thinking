@@ -214,6 +214,7 @@ export default function ActivitiesPage() {
                     alt={attraction.name}
                     className="object-cover w-full"
                     src={attraction.images[0]}
+                    height={250}
                   />
                 </Link>
               </CardHeader>
