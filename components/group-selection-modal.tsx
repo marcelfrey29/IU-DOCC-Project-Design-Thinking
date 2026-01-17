@@ -10,6 +10,7 @@ import {
   ModalFooter,
   ModalHeader,
 } from "@heroui/modal";
+import { addToast } from "@heroui/toast";
 import { useState } from "react";
 
 interface GroupSelectionModalProps {
@@ -55,13 +56,15 @@ export function GroupSelectionModal({
       ideas: [...prev.ideas, newIdea],
     }));
 
-    // Show success (in prototype, we use timeout to simulate)
+    // Show success toast
     setTimeout(() => {
       setIsSubmitting(false);
       setSelectedGroupId(null);
       onClose();
-      // In production, this would be a toast notification
-      alert(`"${attractionName}" wurde zu deiner Gruppe hinzugefügt!`);
+      addToast({
+        title: `"${attractionName}" wurde zu deiner Gruppe hinzugefügt!`,
+        color: "success",
+      });
     }, 300);
   };
 

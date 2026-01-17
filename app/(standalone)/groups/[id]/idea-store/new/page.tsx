@@ -5,9 +5,9 @@ import { useApp } from "@/contexts/app-context";
 import { Button } from "@heroui/button";
 import { Card, CardBody } from "@heroui/card";
 import { Input, Textarea } from "@heroui/input";
-import Link from "next/link";
+import { Select, SelectItem } from "@heroui/select";
 import { useParams, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 
 export default function NewIdeaPage() {
   const { state, setState } = useApp();
@@ -22,6 +22,12 @@ export default function NewIdeaPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const group = state.groups.find((g) => g.id === groupId);
+
+  // Get unique categories from attractions
+  const categories = useMemo(
+    () => Array.from(new Set(state.attractions.map((a) => a.category))),
+    [state.attractions],
+  );
 
   if (!group) {
     return (
@@ -47,7 +53,7 @@ export default function NewIdeaPage() {
       groupId,
       customName: name.trim(),
       customDescription: description.trim() || undefined,
-      customCategory: category.trim() || undefined,
+      customCategory: category || undefined,
       customRegion: region.trim() || undefined,
       suggestedBy: state.currentUser.id,
       votes: [],
@@ -68,11 +74,14 @@ export default function NewIdeaPage() {
   return (
     <div className="flex flex-col gap-4 pb-4">
       <div className="flex items-center gap-3">
-        <Link href={`/groups/${groupId}/idea-store`}>
-          <Button isIconOnly size="sm" variant="flat">
-            <BackIcon className="w-5 h-5" />
-          </Button>
-        </Link>
+        <Button
+          isIconOnly
+          size="sm"
+          variant="flat"
+          onPress={() => router.push(`/groups/${groupId}/idea-store`)}
+        >
+          <BackIcon className="w-5 h-5" />
+        </Button>
         <h1 className="text-xl font-bold">Neue Idee hinzufügen</h1>
       </div>
 
@@ -94,12 +103,19 @@ export default function NewIdeaPage() {
               onChange={(e) => setDescription(e.target.value)}
             />
 
-            <Input
+            <Select
               label="Kategorie"
-              placeholder="Optional: z.B. Freizeitpark, Museum, Sport"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            />
+              placeholder="Optional: Kategorie auswählen"
+              selectedKeys={category ? [category] : []}
+              onSelectionChange={(keys) => {
+                const selected = Array.from(keys)[0];
+                setCategory(selected ? String(selected) : "");
+              }}
+            >
+              {categories.map((cat) => (
+                <SelectItem key={cat}>{cat}</SelectItem>
+              ))}
+            </Select>
 
             <Input
               label="Region"
@@ -110,10 +126,9 @@ export default function NewIdeaPage() {
 
             <div className="flex gap-2 mt-2">
               <Button
-                as={Link}
                 className="flex-1"
-                href={`/groups/${groupId}/idea-store`}
                 variant="flat"
+                onPress={() => router.push(`/groups/${groupId}/idea-store`)}
               >
                 Abbrechen
               </Button>
