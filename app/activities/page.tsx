@@ -17,7 +17,7 @@ import {
 import { Select, SelectItem } from "@heroui/select";
 import { Chip } from "@heroui/chip";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   FilterIcon,
   HeartFilledIcon,
@@ -37,17 +37,22 @@ export default function ActivitiesPage() {
   >([]);
   const [itemsToShow, setItemsToShow] = useState(5);
   const { isOpen, onOpen, onClose } = useDisclosure();
+  const loadMoreRef = useRef<HTMLDivElement>(null);
 
   // Filter states
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedRegion, setSelectedRegion] = useState("");
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
 
-  // Get unique categories and regions
-  const categories = Array.from(
-    new Set(state.attractions.map((a) => a.category)),
+  // Get unique categories and regions - memoized for performance
+  const categories = useMemo(
+    () => Array.from(new Set(state.attractions.map((a) => a.category))),
+    [state.attractions],
   );
-  const regions = Array.from(new Set(state.attractions.map((a) => a.location)));
+  const regions = useMemo(
+    () => Array.from(new Set(state.attractions.map((a) => a.location))),
+    [state.attractions],
+  );
 
   // Apply filters
   useEffect(() => {
@@ -92,25 +97,29 @@ export default function ActivitiesPage() {
     state.favoriteAttractions,
   ]);
 
-  // Infinite scroll implementation
+  // Infinite scroll implementation using Intersection Observer
   useEffect(() => {
     setDisplayedAttractions(filteredAttractions.slice(0, itemsToShow));
   }, [filteredAttractions, itemsToShow]);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (
-        window.innerHeight + document.documentElement.scrollTop >=
-        document.documentElement.offsetHeight - 100
-      ) {
-        if (itemsToShow < filteredAttractions.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (
+          entries[0].isIntersecting &&
+          itemsToShow < filteredAttractions.length
+        ) {
           setItemsToShow((prev) => prev + 5);
         }
-      }
-    };
+      },
+      { threshold: 0.1 },
+    );
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    if (loadMoreRef.current) {
+      observer.observe(loadMoreRef.current);
+    }
+
+    return () => observer.disconnect();
   }, [itemsToShow, filteredAttractions.length]);
 
   const toggleFavorite = (attractionId: string) => {
@@ -126,8 +135,9 @@ export default function ActivitiesPage() {
   };
 
   const addToGroupIdeaStore = (attractionId: string) => {
-    // For this prototype, we'll just show an alert
-    // In a real app, this would open a modal to select a group
+    // PROTOTYPE: Using alert for simplicity
+    // TODO: Replace with toast notification or modal in production
+    // In a real app, this would open a modal to select which group to add this to
     alert(
       `Adding to group idea store. In the full app, you would select which group to add this to.`,
     );
@@ -255,7 +265,10 @@ export default function ActivitiesPage() {
       </div>
 
       {itemsToShow < filteredAttractions.length && (
-        <div className="text-center text-sm text-default-400 py-4">
+        <div
+          ref={loadMoreRef}
+          className="text-center text-sm text-default-400 py-4"
+        >
           Loading more activities...
         </div>
       )}

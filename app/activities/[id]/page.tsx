@@ -44,12 +44,16 @@ export default function ActivityDetailPage() {
   };
 
   const addToGroupIdeaStore = () => {
+    // PROTOTYPE: Using alert for simplicity
+    // TODO: Replace with toast notification or modal in production
     alert(
       `Adding "${attraction.name}" to group idea store. In the full app, you would select which group to add this to.`,
     );
   };
 
   const bookActivity = () => {
+    // PROTOTYPE: Using alert for simplicity
+    // TODO: Replace with toast notification and booking flow in production
     alert(
       `Booking "${attraction.name}". In the full app, this would open a booking flow with date/time selection and payment.`,
     );
