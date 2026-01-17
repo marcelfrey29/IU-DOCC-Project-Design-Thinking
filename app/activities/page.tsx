@@ -212,7 +212,7 @@ export default function ActivitiesPage() {
                 <Link className="w-full" href={`/activities/${attraction.id}`}>
                   <Image
                     alt={attraction.name}
-                    className="object-cover w-full h-48"
+                    className="object-cover w-full"
                     src={attraction.images[0]}
                   />
                 </Link>
