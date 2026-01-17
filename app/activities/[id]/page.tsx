@@ -8,17 +8,20 @@ import {
   PlusCircleIcon,
   StarIcon,
 } from "@/components/icons";
+import { GroupSelectionModal } from "@/components/group-selection-modal";
 import { useApp } from "@/contexts/app-context";
 import { Button } from "@heroui/button";
 import { Chip } from "@heroui/chip";
 import { Divider } from "@heroui/divider";
 import { Image } from "@heroui/image";
+import { useDisclosure } from "@heroui/modal";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
 export default function ActivityDetailPage() {
   const { id } = useParams();
   const { state, setState } = useApp();
+  const { isOpen, onOpen, onClose } = useDisclosure();
 
   const attraction = state.attractions.find((a) => a.id === id);
   const isFavorite = state.favoriteAttractions.includes(String(id));
@@ -50,11 +53,7 @@ export default function ActivityDetailPage() {
   };
 
   const addToGroupIdeaStore = () => {
-    // PROTOTYPE: Using alert for simplicity
-    // TODO: Replace with toast notification or modal in production
-    alert(
-      `Adding "${attraction.name}" to group idea store. In the full app, you would select which group to add this to.`,
-    );
+    onOpen();
   };
 
   const bookActivity = () => {
@@ -172,6 +171,15 @@ export default function ActivityDetailPage() {
           Zu Ideen hinzufügen
         </Button>
       </div>
+
+      {attraction && (
+        <GroupSelectionModal
+          attractionId={attraction.id}
+          attractionName={attraction.name}
+          isOpen={isOpen}
+          onClose={onClose}
+        />
+      )}
     </div>
   );
 }

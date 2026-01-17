@@ -39,6 +39,8 @@ export interface Idea {
   attractionId?: string;
   customName?: string;
   customDescription?: string;
+  customCategory?: string;
+  customRegion?: string;
   suggestedBy: string; // User ID
   votes: string[]; // User IDs who voted
   comments: Comment[];

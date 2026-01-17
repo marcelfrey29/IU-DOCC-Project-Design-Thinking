@@ -7,6 +7,7 @@ import {
   PlusCircleIcon,
   SearchIcon,
 } from "@/components/icons";
+import { GroupSelectionModal } from "@/components/group-selection-modal";
 import { useApp } from "@/contexts/app-context";
 import { Attraction } from "@/types/app";
 import { Button } from "@heroui/button";
@@ -43,6 +44,15 @@ export default function ActivitiesPage() {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedRegion, setSelectedRegion] = useState("");
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+
+  // Group selection modal states
+  const [selectedAttractionForGroup, setSelectedAttractionForGroup] =
+    useState<Attraction | null>(null);
+  const {
+    isOpen: isGroupModalOpen,
+    onOpen: onGroupModalOpen,
+    onClose: onGroupModalClose,
+  } = useDisclosure();
 
   // Get unique categories and regions - memoized for performance
   const categories = useMemo(
@@ -134,13 +144,9 @@ export default function ActivitiesPage() {
     });
   };
 
-  const addToGroupIdeaStore = (attractionId: string) => {
-    // PROTOTYPE: Using alert for simplicity
-    // TODO: Replace with toast notification or modal in production
-    // In a real app, this would open a modal to select which group to add this to
-    alert(
-      `Adding to group idea store. In the full app, you would select which group to add this to.`,
-    );
+  const addToGroupIdeaStore = (attraction: Attraction) => {
+    setSelectedAttractionForGroup(attraction);
+    onGroupModalOpen();
   };
 
   const clearFilters = () => {
@@ -254,7 +260,7 @@ export default function ActivitiesPage() {
                   color="primary"
                   size="sm"
                   variant="light"
-                  onPress={() => addToGroupIdeaStore(attraction.id)}
+                  onPress={() => addToGroupIdeaStore(attraction)}
                 >
                   <PlusCircleIcon size={20} />
                 </Button>
@@ -325,6 +331,15 @@ export default function ActivitiesPage() {
           </ModalFooter>
         </ModalContent>
       </Modal>
+
+      {selectedAttractionForGroup && (
+        <GroupSelectionModal
+          attractionId={selectedAttractionForGroup.id}
+          attractionName={selectedAttractionForGroup.name}
+          isOpen={isGroupModalOpen}
+          onClose={onGroupModalClose}
+        />
+      )}
     </div>
   );
 }
