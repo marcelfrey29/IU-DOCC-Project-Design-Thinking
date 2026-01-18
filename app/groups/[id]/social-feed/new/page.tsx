@@ -32,7 +32,7 @@ export default function NewPostPage() {
     }
 
     const newPost = {
-      id: `post-${Date.now()}`,
+      id: `post-${crypto.randomUUID()}`,
       groupId,
       authorId: state.currentUser.id,
       content: content.trim(),
