@@ -288,9 +288,7 @@ export default function ProfilePage() {
                   key={badge.id}
                   className="flex flex-col items-center p-3 bg-default-100 rounded-lg opacity-60"
                 >
-                  <span className="text-3xl mb-1 grayscale">
-                    {badge.icon}
-                  </span>
+                  <span className="text-3xl mb-1 grayscale">{badge.icon}</span>
                   <span className="text-sm font-semibold text-center">
                     {badge.name}
                   </span>
