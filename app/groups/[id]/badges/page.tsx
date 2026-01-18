@@ -56,10 +56,11 @@ export default function GroupBadgesPage() {
   const groupIdeas = state.ideas.filter((idea) => idea.groupId === groupId);
 
   // Check if all members have participated in at least one activity
+  const activeMemberIds = new Set(
+    completedActivities.flatMap((activity) => activity.attendees),
+  );
   const allMembersActive = group.members.every((memberId) =>
-    completedActivities.some((activity) =>
-      activity.attendees.includes(memberId),
-    ),
+    activeMemberIds.has(memberId),
   );
 
   // Define all possible group badges with criteria
@@ -192,14 +193,16 @@ export default function GroupBadgesPage() {
   ];
 
   // Calculate which badges are earned
-  const badges = allBadges.map((badge) => ({
-    id: badge.id,
-    name: badge.name,
-    description: badge.description,
-    icon: badge.icon,
-    earned: badge.checkEarned(),
-    earnedAt: badge.checkEarned() ? new Date() : undefined,
-  }));
+  const badges = allBadges.map((badge) => {
+    const isEarned = badge.checkEarned();
+    return {
+      id: badge.id,
+      name: badge.name,
+      description: badge.description,
+      icon: badge.icon,
+      earned: isEarned,
+    };
+  });
 
   const earnedBadges = badges.filter((badge) => badge.earned);
   const lockedBadges = badges.filter((badge) => !badge.earned);
