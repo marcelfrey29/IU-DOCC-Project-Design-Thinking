@@ -34,11 +34,9 @@ const generateMockAvailabilityForDate = (
   for (let hour = 6; hour <= 22; hour++) {
     // Generate pseudo-random availability based on date and hour
     const hourSeed = seed + hour;
-    const availableCount = (hourSeed % userIds.length);
+    const availableCount = hourSeed % userIds.length;
     const shuffledUsers = [...userIds].sort(
-      (a, b) =>
-        ((a.charCodeAt(0) + hourSeed)) -
-        ((b.charCodeAt(0) + hourSeed)),
+      (a, b) => a.charCodeAt(0) + hourSeed - (b.charCodeAt(0) + hourSeed),
     );
     availability[hour] = {
       availableUserIds: shuffledUsers.slice(0, availableCount),
@@ -131,6 +129,12 @@ export default function NewEventPage() {
     const eventDate = new Date(selectedDate);
     eventDate.setHours(selectedHour, 0, 0, 0);
 
+    // Initialize participation status for all group members
+    const participation = group.members.map((memberId) => ({
+      userId: memberId,
+      status: "no_response" as const,
+    }));
+
     const newActivity = {
       id: `activity-${crypto.randomUUID()}`,
       groupId,
@@ -139,6 +143,7 @@ export default function NewEventPage() {
       date: eventDate,
       status: "planned" as const,
       attendees: group.members,
+      participation,
       notes: notes.trim() || undefined,
       photos: [],
       createdAt: new Date(),
@@ -308,8 +313,9 @@ export default function NewEventPage() {
                     size="sm"
                     variant={isSelected ? "solid" : "flat"}
                     color={isSelected ? "primary" : "default"}
-                    className={`aspect-square p-0 min-w-0 ml-auto mr-auto ${isCurrentDay && !isSelected ? "ring-2 ring-danger" : ""
-                      } ${isPast ? "opacity-50" : ""}`}
+                    className={`aspect-square p-0 min-w-0 ml-auto mr-auto ${
+                      isCurrentDay && !isSelected ? "ring-2 ring-danger" : ""
+                    } ${isPast ? "opacity-50" : ""}`}
                     onPress={() => setSelectedDate(date)}
                   >
                     {day}
@@ -333,8 +339,8 @@ export default function NewEventPage() {
                 const isSelected = selectedHour === hour;
                 const availableUsers = hourAvailability
                   ? state.users.filter((u) =>
-                    hourAvailability.availableUserIds.includes(u.id),
-                  )
+                      hourAvailability.availableUserIds.includes(u.id),
+                    )
                   : [];
 
                 return (
@@ -367,7 +373,9 @@ export default function NewEventPage() {
                           </div>
                         )}
                       </span>
-                      <span className={`text-xs ${availableCount > 0 ? "pl-2" : ""}`}>
+                      <span
+                        className={`text-xs ${availableCount > 0 ? "pl-2" : ""}`}
+                      >
                         ({availableCount}/{totalCount})
                       </span>
                     </div>

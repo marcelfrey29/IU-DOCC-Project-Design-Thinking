@@ -484,7 +484,119 @@ const initialState: AppState = {
       status: "suggested" as const,
     },
   ],
-  activities: [],
+  activities: [
+    // Past event for Adventure Seekers
+    {
+      id: "activity-1",
+      groupId: "group-1",
+      attractionId: "attr-6", // Kletterhalle Frankfurt
+      date: new Date("2025-12-15T14:00:00"),
+      status: "completed",
+      attendees: ["user-1", "user-2", "user-4"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-2", status: "accepted" },
+        { userId: "user-4", status: "accepted" },
+        { userId: "user-5", status: "declined" },
+      ],
+      notes: "Bringt eigene Kletterschuhe mit, falls vorhanden!",
+      photos: [],
+      createdAt: new Date("2025-12-01"),
+    },
+    // Upcoming event for Weekend Warriors (next upcoming)
+    {
+      id: "activity-2",
+      groupId: "group-3",
+      attractionId: "attr-16", // Schwarzlicht Minigolf Köln
+      date: new Date("2026-01-18T18:00:00"),
+      status: "planned",
+      attendees: ["user-1", "user-2", "user-4", "user-5", "user-6"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-2", status: "accepted" },
+        { userId: "user-4", status: "no_response" },
+        { userId: "user-5", status: "accepted" },
+        { userId: "user-6", status: "accepted" },
+        { userId: "user-7", status: "declined" },
+      ],
+      notes: "Treffpunkt: Eingang um 17:45 Uhr",
+      photos: [],
+      createdAt: new Date("2026-01-05"),
+    },
+    // Future event for Culture Club
+    {
+      id: "activity-3",
+      groupId: "group-2",
+      attractionId: "attr-9", // Berliner Philharmonie
+      date: new Date("2026-01-25T19:00:00"),
+      status: "planned",
+      attendees: ["user-1", "user-3", "user-6"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-3", status: "accepted" },
+        { userId: "user-6", status: "no_response" },
+      ],
+      notes: "Konzert: Beethovens 9. Sinfonie - Tickets wurden bereits gebucht",
+      photos: [],
+      createdAt: new Date("2025-12-20"),
+    },
+    // Future event for Adventure Seekers
+    {
+      id: "activity-4",
+      groupId: "group-1",
+      attractionId: "attr-1", // Europa-Park
+      date: new Date("2026-02-01T09:00:00"),
+      status: "planned",
+      attendees: ["user-1", "user-2", "user-5"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-2", status: "accepted" },
+        { userId: "user-4", status: "declined" },
+        { userId: "user-5", status: "accepted" },
+      ],
+      notes:
+        "Früh da sein um Warteschlangen zu vermeiden. Mittagessen im Park.",
+      photos: [],
+      createdAt: new Date("2026-01-10"),
+    },
+    // Past event for Weekend Warriors
+    {
+      id: "activity-5",
+      groupId: "group-3",
+      customName: "Weihnachtsmarkt Besuch",
+      date: new Date("2025-12-20T16:00:00"),
+      status: "completed",
+      attendees: ["user-1", "user-2", "user-4", "user-5", "user-6", "user-7"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-2", status: "accepted" },
+        { userId: "user-4", status: "accepted" },
+        { userId: "user-5", status: "accepted" },
+        { userId: "user-6", status: "accepted" },
+        { userId: "user-7", status: "accepted" },
+      ],
+      notes: "Toller Abend mit Glühwein und Bratwurst!",
+      photos: [],
+      createdAt: new Date("2025-12-05"),
+    },
+    // Past event for Culture Club
+    {
+      id: "activity-6",
+      groupId: "group-2",
+      attractionId: "attr-2", // Deutsches Museum München
+      date: new Date("2025-11-28T10:00:00"),
+      status: "completed",
+      attendees: ["user-1", "user-3"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-3", status: "accepted" },
+        { userId: "user-6", status: "declined" },
+      ],
+      notes: "Sehr interessante Ausstellung zur Raumfahrt!",
+      photos: [],
+      createdAt: new Date("2025-11-15"),
+    },
+  ],
   userStats: new Map(),
   favoriteAttractions: [],
 };
