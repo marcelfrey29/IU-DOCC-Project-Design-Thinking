@@ -119,7 +119,7 @@ export default function NewPostPage() {
                 const date = activity.date.toLocaleDateString("de-DE");
 
                 return (
-                  <SelectItem key={activity.id} value={activity.id}>
+                  <SelectItem key={activity.id} textValue={`${name} - ${date}`}>
                     {name} - {date}
                   </SelectItem>
                 );

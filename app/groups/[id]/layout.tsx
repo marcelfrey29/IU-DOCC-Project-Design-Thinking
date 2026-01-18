@@ -18,6 +18,9 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
   // Find the group
   const group = state.groups.find((g) => g.id === groupId);
 
+  // Check if we're on a "new" page (fullscreen mode)
+  const isFullscreen = pathname.includes("/new");
+
   if (!group) {
     return (
       <div className="flex flex-col gap-4">
@@ -27,6 +30,11 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
         </Button>
       </div>
     );
+  }
+
+  // Render fullscreen without header and tabs
+  if (isFullscreen) {
+    return <>{children}</>;
   }
 
   // Determine active tab based on pathname
