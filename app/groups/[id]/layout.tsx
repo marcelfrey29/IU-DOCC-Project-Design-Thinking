@@ -19,7 +19,7 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
   const group = state.groups.find((g) => g.id === groupId);
 
   // Check if we're on a "new" page (fullscreen mode)
-  const isFullscreen = pathname.includes("/new");
+  const isFullscreen = pathname.endsWith("/new");
 
   if (!group) {
     return (
