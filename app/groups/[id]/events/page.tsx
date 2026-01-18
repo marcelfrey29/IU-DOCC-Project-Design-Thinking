@@ -140,9 +140,9 @@ export default function EventsPage() {
               Nächstes Event
             </Chip>
           )}
-          <div className="flex justify-between items-start w-full">
+          <div className="flex justify-between items-start w-full text-left">
             <h3
-              className={`font-semibold ${isUpcoming ? "text-xl" : "text-lg"}`}
+              className={`text-lg ${isUpcoming ? "font-bold" : "font-semibold"}`}
             >
               {getActivityName(activity)}
             </h3>

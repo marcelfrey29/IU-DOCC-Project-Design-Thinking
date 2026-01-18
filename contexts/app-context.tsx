@@ -483,6 +483,17 @@ const initialState: AppState = {
       createdAt: new Date("2026-01-16"),
       status: "suggested" as const,
     },
+    // Catalog idea 2 for Adventure Seekers - Phantasialand Brühl
+    {
+      id: "idea-catalog-3",
+      groupId: "group-1",
+      attractionId: "attr-7",
+      suggestedBy: "user-2",
+      votes: ["user-4"],
+      comments: [],
+      createdAt: new Date("2026-01-17"),
+      status: "suggested" as const,
+    },
   ],
   activities: [
     // GROUP 1 (Adventure Seekers): 3 Past, 2 Planned
@@ -564,7 +575,7 @@ const initialState: AppState = {
     {
       id: "activity-g1-planned-2",
       groupId: "group-1",
-      ideaId: "idea-catalog-1", // Europa-Park idea
+      ideaId: "idea-catalog-3", // Phantasialand idea
       attractionId: "attr-7", // Phantasialand
       date: new Date("2026-03-15T10:00:00"),
       status: "planned",
