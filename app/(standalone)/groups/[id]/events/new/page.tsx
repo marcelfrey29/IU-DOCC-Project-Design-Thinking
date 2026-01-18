@@ -2,7 +2,8 @@
 
 import { BackIcon } from "@/components/icons";
 import { useApp } from "@/contexts/app-context";
-import { Attraction, Idea } from "@/types/app";
+import { Attraction, Idea, User } from "@/types/app";
+import { Avatar } from "@heroui/avatar";
 import { Button } from "@heroui/button";
 import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Radio, RadioGroup } from "@heroui/radio";
@@ -12,118 +13,40 @@ import { Chip } from "@heroui/chip";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
-// Mock availability data - each hour slot is either "free" or "blocked"
-type TimeSlot = "free" | "blocked";
-type DayAvailability = { [hour: number]: TimeSlot };
-type WeekAvailability = { [day: string]: DayAvailability };
+// Mock availability data - shows which users are available at each hour
+type HourAvailability = {
+  availableUserIds: string[];
+};
+type DayAvailability = { [hour: number]: HourAvailability };
+type DateAvailability = { [dateKey: string]: DayAvailability };
 
-// Generate mock availability for the week (static data to avoid flickering)
-const STATIC_MOCK_AVAILABILITY: WeekAvailability = {
-  Mo: {
-    8: "free",
-    9: "blocked",
-    10: "free",
-    11: "free",
-    12: "blocked",
-    13: "free",
-    14: "blocked",
-    15: "free",
-    16: "free",
-    17: "free",
-    18: "free",
-    19: "blocked",
-    20: "free",
-  },
-  Di: {
-    8: "free",
-    9: "blocked",
-    10: "free",
-    11: "free",
-    12: "blocked",
-    13: "free",
-    14: "blocked",
-    15: "free",
-    16: "free",
-    17: "blocked",
-    18: "free",
-    19: "blocked",
-    20: "free",
-  },
-  Mi: {
-    8: "free",
-    9: "free",
-    10: "blocked",
-    11: "free",
-    12: "free",
-    13: "blocked",
-    14: "free",
-    15: "free",
-    16: "blocked",
-    17: "free",
-    18: "free",
-    19: "free",
-    20: "blocked",
-  },
-  Do: {
-    8: "blocked",
-    9: "free",
-    10: "free",
-    11: "free",
-    12: "blocked",
-    13: "free",
-    14: "free",
-    15: "blocked",
-    16: "free",
-    17: "free",
-    18: "blocked",
-    19: "free",
-    20: "free",
-  },
-  Fr: {
-    8: "free",
-    9: "free",
-    10: "free",
-    11: "blocked",
-    12: "free",
-    13: "free",
-    14: "blocked",
-    15: "free",
-    16: "free",
-    17: "free",
-    18: "free",
-    19: "blocked",
-    20: "free",
-  },
-  Sa: {
-    8: "free",
-    9: "free",
-    10: "free",
-    11: "free",
-    12: "free",
-    13: "blocked",
-    14: "free",
-    15: "free",
-    16: "blocked",
-    17: "free",
-    18: "free",
-    19: "free",
-    20: "free",
-  },
-  So: {
-    8: "blocked",
-    9: "free",
-    10: "free",
-    11: "free",
-    12: "free",
-    13: "free",
-    14: "free",
-    15: "blocked",
-    16: "free",
-    17: "free",
-    18: "blocked",
-    19: "free",
-    20: "free",
-  },
+// Generate mock availability for a date
+const generateMockAvailabilityForDate = (
+  date: Date,
+  userIds: string[],
+): DayAvailability => {
+  const availability: DayAvailability = {};
+  const dateStr = date.toDateString();
+  // Use date string as seed for consistent random generation
+  const seed = dateStr
+    .split("")
+    .reduce((acc, char) => acc + char.charCodeAt(0), 0);
+
+  for (let hour = 8; hour <= 20; hour++) {
+    // Generate pseudo-random availability based on date and hour
+    const hourSeed = seed + hour;
+    const availableCount = (hourSeed % userIds.length) + 1; // At least 1 person available
+    const shuffledUsers = [...userIds].sort(
+      (a, b) =>
+        ((a.charCodeAt(0) + hourSeed) % 10) -
+        ((b.charCodeAt(0) + hourSeed) % 10),
+    );
+    availability[hour] = {
+      availableUserIds: shuffledUsers.slice(0, availableCount),
+    };
+  }
+
+  return availability;
 };
 
 export default function NewEventPage() {
@@ -132,7 +55,7 @@ export default function NewEventPage() {
   const router = useRouter();
   const groupId = params.id as string;
 
-  const [selectedDay, setSelectedDay] = useState<string>("Mo");
+  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
   const [selectedHour, setSelectedHour] = useState<number>(10);
   const [activitySource, setActivitySource] = useState<string>("idea-store");
   const [selectedIdeaId, setSelectedIdeaId] = useState<string>("");
@@ -140,11 +63,15 @@ export default function NewEventPage() {
   const [customActivityName, setCustomActivityName] = useState<string>("");
   const [notes, setNotes] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
 
   const group = state.groups.find((g) => g.id === groupId);
 
-  // Use static mock availability data
-  const availability = STATIC_MOCK_AVAILABILITY;
+  // Generate availability for selected date
+  const availability = useMemo(() => {
+    if (!group) return {};
+    return generateMockAvailabilityForDate(selectedDate, group.members);
+  }, [selectedDate, group]);
 
   // Get ideas for this group, sorted by votes
   const groupIdeas = useMemo(
@@ -201,16 +128,8 @@ export default function NewEventPage() {
       customName = customActivityName.trim();
     }
 
-    // Create a mock date based on selected day and hour
-    const now = new Date();
-    const dayIndex = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].indexOf(
-      selectedDay,
-    );
-    // Monday is index 0, but getDay() returns 1 for Monday, so we need to adjust
-    const currentDayIndex = now.getDay() === 0 ? 6 : now.getDay() - 1; // Convert Sunday=0 to 6, Monday=1 to 0, etc.
-    const daysUntilSelectedDay = (dayIndex - currentDayIndex + 7) % 7 || 7;
-    const eventDate = new Date(now);
-    eventDate.setDate(now.getDate() + daysUntilSelectedDay);
+    // Create event date from selected date and hour
+    const eventDate = new Date(selectedDate);
     eventDate.setHours(selectedHour, 0, 0, 0);
 
     const newActivity = {
@@ -246,8 +165,71 @@ export default function NewEventPage() {
     return false;
   };
 
-  const days = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+  // Calendar helpers
+  const getDaysInMonth = (date: Date) => {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const firstDay = new Date(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0);
+    const daysInMonth = lastDay.getDate();
+    const startingDayOfWeek = firstDay.getDay();
+
+    return { daysInMonth, startingDayOfWeek, year, month };
+  };
+
+  const formatMonth = (date: Date) => {
+    return new Intl.DateTimeFormat("de-DE", {
+      month: "long",
+      year: "numeric",
+    }).format(date);
+  };
+
+  const formatSelectedDate = (date: Date) => {
+    return new Intl.DateTimeFormat("de-DE", {
+      weekday: "short",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    }).format(date);
+  };
+
+  const isSameDay = (date1: Date, date2: Date) => {
+    return (
+      date1.getDate() === date2.getDate() &&
+      date1.getMonth() === date2.getMonth() &&
+      date1.getFullYear() === date2.getFullYear()
+    );
+  };
+
+  const isToday = (date: Date) => {
+    return isSameDay(date, new Date());
+  };
+
+  const changeMonth = (offset: number) => {
+    const newMonth = new Date(currentMonth);
+    newMonth.setMonth(currentMonth.getMonth() + offset);
+    setCurrentMonth(newMonth);
+  };
+
+  // Get color for availability slot based on member count
+  const getAvailabilityColor = (
+    availableCount: number,
+    totalCount: number,
+    isSelected: boolean,
+  ) => {
+    if (isSelected) return "bg-primary text-primary-foreground";
+
+    const ratio = availableCount / totalCount;
+    if (ratio === 0) return "bg-default-100 text-default-600"; // Gray for no one available
+    if (ratio <= 0.33) return "bg-success-100 text-success-700"; // Light green
+    if (ratio <= 0.66) return "bg-success-300 text-success-900"; // Medium green
+    return "bg-success text-success-foreground"; // Dark green for most/all available
+  };
+
   const hours = Array.from({ length: 13 }, (_, i) => i + 8); // 8-20
+  const { daysInMonth, startingDayOfWeek, year, month } =
+    getDaysInMonth(currentMonth);
+  const weekDays = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
   return (
     <div className="flex flex-col gap-4 pb-4">
@@ -270,49 +252,125 @@ export default function NewEventPage() {
         </CardHeader>
         <CardBody className="gap-4">
           <p className="text-sm text-default-600">
-            Verfügbarkeit der Gruppenmitglieder (Wochenansicht)
+            Wähle ein Datum und eine Uhrzeit für die Aktivität
           </p>
 
-          {/* Day selector */}
-          <div className="flex gap-1 overflow-x-auto">
-            {days.map((day) => (
+          {/* Month Calendar */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between mb-2">
               <Button
-                key={day}
+                isIconOnly
                 size="sm"
-                variant={selectedDay === day ? "solid" : "flat"}
-                color={selectedDay === day ? "primary" : "default"}
-                onPress={() => setSelectedDay(day)}
-                className="flex-shrink-0"
+                variant="flat"
+                onPress={() => changeMonth(-1)}
               >
-                {day}
+                ‹
               </Button>
-            ))}
+              <span className="font-semibold">{formatMonth(currentMonth)}</span>
+              <Button
+                isIconOnly
+                size="sm"
+                variant="flat"
+                onPress={() => changeMonth(1)}
+              >
+                ›
+              </Button>
+            </div>
+
+            {/* Calendar grid */}
+            <div className="grid grid-cols-7 gap-1">
+              {/* Week day headers */}
+              {weekDays.map((day) => (
+                <div
+                  key={day}
+                  className="text-center text-xs font-medium text-default-500 py-1"
+                >
+                  {day}
+                </div>
+              ))}
+
+              {/* Empty cells for days before month starts */}
+              {Array.from({ length: startingDayOfWeek }).map((_, index) => (
+                <div key={`empty-${index}`} className="aspect-square" />
+              ))}
+
+              {/* Calendar days */}
+              {Array.from({ length: daysInMonth }).map((_, index) => {
+                const day = index + 1;
+                const date = new Date(year, month, day);
+                const isSelected = isSameDay(date, selectedDate);
+                const isCurrentDay = isToday(date);
+                const isPast =
+                  date < new Date() && !isSameDay(date, new Date());
+
+                return (
+                  <Button
+                    key={day}
+                    size="sm"
+                    variant={isSelected ? "solid" : "flat"}
+                    color={isSelected ? "primary" : "default"}
+                    className={`aspect-square p-0 min-w-0 ${
+                      isCurrentDay && !isSelected ? "ring-2 ring-primary" : ""
+                    } ${isPast ? "opacity-50" : ""}`}
+                    onPress={() => setSelectedDate(date)}
+                  >
+                    {day}
+                  </Button>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Time grid for selected day */}
-          <div className="space-y-1">
-            <p className="text-sm font-medium mb-2">
-              Verfügbare Zeiten am {selectedDay}:
+          {/* Time slots with availability */}
+          <div className="space-y-2">
+            <p className="text-sm font-medium">
+              Verfügbarkeit am {formatSelectedDate(selectedDate)}:
             </p>
             <div className="grid grid-cols-4 gap-2">
               {hours.map((hour) => {
-                const status = availability[selectedDay]?.[hour];
-                const isFree = status === "free";
+                const hourAvailability = availability[hour];
+                const availableCount =
+                  hourAvailability?.availableUserIds.length || 0;
+                const totalCount = group.members.length;
                 const isSelected = selectedHour === hour;
+                const availableUsers = hourAvailability
+                  ? state.users.filter((u) =>
+                      hourAvailability.availableUserIds.includes(u.id),
+                    )
+                  : [];
 
                 return (
                   <Button
                     key={hour}
                     size="sm"
-                    variant={isSelected ? "solid" : "flat"}
-                    color={
-                      isSelected ? "primary" : isFree ? "success" : "default"
-                    }
-                    isDisabled={!isFree}
+                    variant="flat"
+                    className={`flex flex-col items-center gap-1 h-auto py-2 ${getAvailabilityColor(
+                      availableCount,
+                      totalCount,
+                      isSelected,
+                    )}`}
                     onPress={() => setSelectedHour(hour)}
-                    className="text-xs"
                   >
-                    {hour}:00
+                    <span className="text-xs font-semibold">{hour}:00</span>
+                    <div className="flex -space-x-1">
+                      {availableUsers.slice(0, 3).map((user) => (
+                        <Avatar
+                          key={user.id}
+                          className="w-4 h-4 text-tiny ring-1 ring-background"
+                          name={user.name}
+                          size="sm"
+                          src={user.avatar}
+                        />
+                      ))}
+                      {availableCount > 3 && (
+                        <div className="w-4 h-4 rounded-full bg-default-300 flex items-center justify-center text-tiny ring-1 ring-background">
+                          +{availableCount - 3}
+                        </div>
+                      )}
+                    </div>
+                    <span className="text-xs">
+                      {availableCount}/{totalCount}
+                    </span>
                   </Button>
                 );
               })}
@@ -320,17 +378,26 @@ export default function NewEventPage() {
             <div className="flex gap-4 text-xs text-default-500 mt-2">
               <div className="flex items-center gap-1">
                 <div className="w-3 h-3 rounded bg-success" />
-                <span>Frei</span>
+                <span>Alle verfügbar</span>
               </div>
               <div className="flex items-center gap-1">
-                <div className="w-3 h-3 rounded bg-default-200" />
-                <span>Belegt</span>
+                <div className="w-3 h-3 rounded bg-success-300" />
+                <span>Viele verfügbar</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <div className="w-3 h-3 rounded bg-success-100" />
+                <span>Wenige verfügbar</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <div className="w-3 h-3 rounded bg-default-100" />
+                <span>Niemand verfügbar</span>
               </div>
             </div>
           </div>
 
           <Chip color="primary" variant="flat" className="mt-2">
-            Ausgewählt: {selectedDay}, {selectedHour}:00 Uhr
+            Ausgewählt: {formatSelectedDate(selectedDate)}, {selectedHour}:00
+            Uhr
           </Chip>
         </CardBody>
       </Card>
