@@ -108,3 +108,14 @@ export interface UserStats {
   photosShared: number;
   badges: Badge[];
 }
+
+export interface Post {
+  id: string;
+  groupId: string;
+  authorId: string;
+  content: string;
+  activityId?: string; // Reference to event/activity
+  isPublic: boolean;
+  likes: string[]; // User IDs who liked the post
+  createdAt: Date;
+}

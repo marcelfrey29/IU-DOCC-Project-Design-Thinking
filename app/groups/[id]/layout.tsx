@@ -31,6 +31,7 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
 
   // Determine active tab based on pathname
   const getActiveTab = () => {
+    if (pathname.includes("/social-feed")) return "social-feed";
     if (pathname.includes("/idea-store")) return "idea-store";
     if (pathname.includes("/events")) return "events";
     if (pathname.includes("/badges")) return "badges";
@@ -77,6 +78,12 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
           title="Start"
           as={Link}
           href={`/groups/${groupId}/home`}
+        />
+        <Tab
+          key="social-feed"
+          title="Feed"
+          as={Link}
+          href={`/groups/${groupId}/social-feed`}
         />
         <Tab
           key="idea-store"
