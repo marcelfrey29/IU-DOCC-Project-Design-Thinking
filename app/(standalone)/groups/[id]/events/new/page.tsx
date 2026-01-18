@@ -18,7 +18,6 @@ type HourAvailability = {
   availableUserIds: string[];
 };
 type DayAvailability = { [hour: number]: HourAvailability };
-type DateAvailability = { [dateKey: string]: DayAvailability };
 
 // Generate mock availability for a date
 const generateMockAvailabilityForDate = (
