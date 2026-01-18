@@ -55,14 +55,21 @@ export interface Comment {
   createdAt: Date;
 }
 
+export interface ActivityParticipation {
+  userId: string;
+  status: "accepted" | "declined" | "no_response";
+}
+
 export interface Activity {
   id: string;
   groupId: string;
   attractionId?: string;
+  ideaId?: string; // Reference to idea from idea store
   customName?: string;
   date: Date;
   status: "planned" | "completed" | "cancelled";
-  attendees: string[]; // User IDs
+  attendees: string[]; // User IDs - kept for backward compatibility
+  participation?: ActivityParticipation[]; // Detailed participation status
   notes?: string;
   photos: Photo[];
   createdAt: Date;

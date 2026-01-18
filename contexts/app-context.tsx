@@ -483,8 +483,308 @@ const initialState: AppState = {
       createdAt: new Date("2026-01-16"),
       status: "suggested" as const,
     },
+    // Catalog idea 2 for Adventure Seekers - Phantasialand Brühl
+    {
+      id: "idea-catalog-3",
+      groupId: "group-1",
+      attractionId: "attr-7",
+      suggestedBy: "user-2",
+      votes: ["user-4"],
+      comments: [],
+      createdAt: new Date("2026-01-17"),
+      status: "suggested" as const,
+    },
   ],
-  activities: [],
+  activities: [
+    // GROUP 1 (Adventure Seekers): 3 Past, 2 Planned
+    // Past 1 - Global activity
+    {
+      id: "activity-g1-past-1",
+      groupId: "group-1",
+      attractionId: "attr-6", // Kletterhalle Frankfurt
+      date: new Date("2025-12-15T14:00:00"),
+      status: "completed",
+      attendees: ["user-1", "user-2", "user-4"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-2", status: "accepted" },
+        { userId: "user-4", status: "accepted" },
+        { userId: "user-5", status: "declined" },
+      ],
+      notes: "Bringt eigene Kletterschuhe mit, falls vorhanden!",
+      photos: [],
+      createdAt: new Date("2025-12-01"),
+    },
+    // Past 2 - Custom activity
+    {
+      id: "activity-g1-past-2",
+      groupId: "group-1",
+      customName: "Wanderung Schwarzwald",
+      date: new Date("2025-11-20T10:00:00"),
+      status: "completed",
+      attendees: ["user-1", "user-5"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-2", status: "declined" },
+        { userId: "user-4", status: "no_response" },
+        { userId: "user-5", status: "accepted" },
+      ],
+      notes: "Schöne Tour, aber anstrengend!",
+      photos: [],
+      createdAt: new Date("2025-11-10"),
+    },
+    // Past 3 - Idea from idea store
+    {
+      id: "activity-g1-past-3",
+      groupId: "group-1",
+      ideaId: "idea-custom-1", // Hochseilgarten Schwarzwald
+      customName: "Hochseilgarten Schwarzwald",
+      date: new Date("2025-10-15T13:00:00"),
+      status: "completed",
+      attendees: ["user-2", "user-4"],
+      participation: [
+        { userId: "user-1", status: "declined" },
+        { userId: "user-2", status: "accepted" },
+        { userId: "user-4", status: "accepted" },
+        { userId: "user-5", status: "no_response" },
+      ],
+      notes: "Tolle Erfahrung für alle!",
+      photos: [],
+      createdAt: new Date("2025-10-01"),
+    },
+    // Planned 1 - Global activity
+    {
+      id: "activity-g1-planned-1",
+      groupId: "group-1",
+      attractionId: "attr-1", // Europa-Park
+      date: new Date("2026-02-01T09:00:00"),
+      status: "planned",
+      attendees: ["user-1", "user-2", "user-5"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-2", status: "accepted" },
+        { userId: "user-4", status: "declined" },
+        { userId: "user-5", status: "accepted" },
+      ],
+      notes:
+        "Früh da sein um Warteschlangen zu vermeiden. Mittagessen im Park.",
+      photos: [],
+      createdAt: new Date("2026-01-10"),
+    },
+    // Planned 2 - Idea from idea store (catalog)
+    {
+      id: "activity-g1-planned-2",
+      groupId: "group-1",
+      ideaId: "idea-catalog-3", // Phantasialand idea
+      attractionId: "attr-7", // Phantasialand
+      date: new Date("2026-03-15T10:00:00"),
+      status: "planned",
+      attendees: ["user-1", "user-4", "user-5"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-2", status: "no_response" },
+        { userId: "user-4", status: "accepted" },
+        { userId: "user-5", status: "accepted" },
+      ],
+      notes: "Alternative zum Europa-Park - noch mehr Achterbahnen!",
+      photos: [],
+      createdAt: new Date("2026-01-12"),
+    },
+
+    // GROUP 2 (Culture Club): 10 Past, 0 Planned
+    // Past 1
+    {
+      id: "activity-g2-past-1",
+      groupId: "group-2",
+      attractionId: "attr-2", // Deutsches Museum München
+      date: new Date("2025-11-28T10:00:00"),
+      status: "completed",
+      attendees: ["user-1", "user-3"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-3", status: "accepted" },
+        { userId: "user-6", status: "declined" },
+      ],
+      notes: "Sehr interessante Ausstellung zur Raumfahrt!",
+      photos: [],
+      createdAt: new Date("2025-11-15"),
+    },
+    // Past 2
+    {
+      id: "activity-g2-past-2",
+      groupId: "group-2",
+      attractionId: "attr-9", // Berliner Philharmonie
+      date: new Date("2025-11-10T19:30:00"),
+      status: "completed",
+      attendees: ["user-3", "user-6"],
+      participation: [
+        { userId: "user-1", status: "declined" },
+        { userId: "user-3", status: "accepted" },
+        { userId: "user-6", status: "accepted" },
+      ],
+      notes: "Wunderbares Konzert!",
+      photos: [],
+      createdAt: new Date("2025-10-25"),
+    },
+    // Past 3
+    {
+      id: "activity-g2-past-3",
+      groupId: "group-2",
+      attractionId: "attr-14", // Hamburger Kunsthalle
+      date: new Date("2025-10-20T14:00:00"),
+      status: "completed",
+      attendees: ["user-1", "user-3", "user-6"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-3", status: "accepted" },
+        { userId: "user-6", status: "accepted" },
+      ],
+      notes: "Beeindruckende Kunstsammlung",
+      photos: [],
+      createdAt: new Date("2025-10-05"),
+    },
+    // Past 4
+    {
+      id: "activity-g2-past-4",
+      groupId: "group-2",
+      customName: "Theaterbesuch",
+      date: new Date("2025-09-15T20:00:00"),
+      status: "completed",
+      attendees: ["user-1", "user-6"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-3", status: "declined" },
+        { userId: "user-6", status: "accepted" },
+      ],
+      notes: "Hamlet - großartige Inszenierung",
+      photos: [],
+      createdAt: new Date("2025-09-01"),
+    },
+    // Past 5
+    {
+      id: "activity-g2-past-5",
+      groupId: "group-2",
+      attractionId: "attr-2", // Deutsches Museum München
+      date: new Date("2025-08-22T11:00:00"),
+      status: "completed",
+      attendees: ["user-3"],
+      participation: [
+        { userId: "user-1", status: "no_response" },
+        { userId: "user-3", status: "accepted" },
+        { userId: "user-6", status: "declined" },
+      ],
+      notes: "Sonderausstellung zu Energie",
+      photos: [],
+      createdAt: new Date("2025-08-10"),
+    },
+    // Past 6
+    {
+      id: "activity-g2-past-6",
+      groupId: "group-2",
+      attractionId: "attr-17", // Berliner Unterwelten
+      date: new Date("2025-07-30T15:00:00"),
+      status: "completed",
+      attendees: ["user-1", "user-3"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-3", status: "accepted" },
+        { userId: "user-6", status: "declined" },
+      ],
+      notes: "Faszinierende Geschichte!",
+      photos: [],
+      createdAt: new Date("2025-07-15"),
+    },
+    // Past 7
+    {
+      id: "activity-g2-past-7",
+      groupId: "group-2",
+      customName: "Buchclub Meeting",
+      date: new Date("2025-07-05T18:00:00"),
+      status: "completed",
+      attendees: ["user-1", "user-3", "user-6"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-3", status: "accepted" },
+        { userId: "user-6", status: "accepted" },
+      ],
+      notes: "Diskussion über aktuellen Roman",
+      photos: [],
+      createdAt: new Date("2025-06-20"),
+    },
+    // Past 8
+    {
+      id: "activity-g2-past-8",
+      groupId: "group-2",
+      attractionId: "attr-14", // Hamburger Kunsthalle
+      date: new Date("2025-06-15T13:00:00"),
+      status: "completed",
+      attendees: ["user-3", "user-6"],
+      participation: [
+        { userId: "user-1", status: "declined" },
+        { userId: "user-3", status: "accepted" },
+        { userId: "user-6", status: "accepted" },
+      ],
+      notes: "Neue Ausstellung zeitgenössischer Kunst",
+      photos: [],
+      createdAt: new Date("2025-06-01"),
+    },
+    // Past 9
+    {
+      id: "activity-g2-past-9",
+      groupId: "group-2",
+      customName: "Oper: Die Zauberflöte",
+      date: new Date("2025-05-20T19:00:00"),
+      status: "completed",
+      attendees: ["user-1", "user-3"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-3", status: "accepted" },
+        { userId: "user-6", status: "no_response" },
+      ],
+      notes: "Klassisches Meisterwerk",
+      photos: [],
+      createdAt: new Date("2025-05-01"),
+    },
+    // Past 10
+    {
+      id: "activity-g2-past-10",
+      groupId: "group-2",
+      attractionId: "attr-2", // Deutsches Museum
+      date: new Date("2025-04-10T10:30:00"),
+      status: "completed",
+      attendees: ["user-1", "user-6"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-3", status: "declined" },
+        { userId: "user-6", status: "accepted" },
+      ],
+      notes: "Planetarium Vorstellung",
+      photos: [],
+      createdAt: new Date("2025-03-28"),
+    },
+
+    // GROUP 3 (Weekend Warriors): 0 Past, 1 Planned
+    // Planned 1 - Custom activity
+    {
+      id: "activity-g3-planned-1",
+      groupId: "group-3",
+      customName: "Grillabend am See",
+      date: new Date("2026-01-25T17:00:00"),
+      status: "planned",
+      attendees: ["user-1", "user-2", "user-5", "user-6"],
+      participation: [
+        { userId: "user-1", status: "accepted" },
+        { userId: "user-2", status: "accepted" },
+        { userId: "user-4", status: "declined" },
+        { userId: "user-5", status: "accepted" },
+        { userId: "user-6", status: "accepted" },
+        { userId: "user-7", status: "no_response" },
+      ],
+      notes: "Jeder bringt etwas zum Grillen mit!",
+      photos: [],
+      createdAt: new Date("2026-01-15"),
+    },
+  ],
   userStats: new Map(),
   favoriteAttractions: [],
 };
