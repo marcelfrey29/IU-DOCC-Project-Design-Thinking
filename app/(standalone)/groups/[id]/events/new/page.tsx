@@ -17,21 +17,113 @@ type TimeSlot = "free" | "blocked";
 type DayAvailability = { [hour: number]: TimeSlot };
 type WeekAvailability = { [day: string]: DayAvailability };
 
-// Generate mock availability for the week
-const generateMockAvailability = (): WeekAvailability => {
-  const days = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-  const availability: WeekAvailability = {};
-
-  days.forEach((day) => {
-    availability[day] = {};
-    // Generate random availability for hours 8-20
-    for (let hour = 8; hour <= 20; hour++) {
-      // Randomly make some slots blocked (about 30% of the time)
-      availability[day][hour] = Math.random() < 0.7 ? "free" : "blocked";
-    }
-  });
-
-  return availability;
+// Generate mock availability for the week (static data to avoid flickering)
+const STATIC_MOCK_AVAILABILITY: WeekAvailability = {
+  Mo: {
+    8: "free",
+    9: "blocked",
+    10: "free",
+    11: "free",
+    12: "blocked",
+    13: "free",
+    14: "blocked",
+    15: "free",
+    16: "free",
+    17: "free",
+    18: "free",
+    19: "blocked",
+    20: "free",
+  },
+  Di: {
+    8: "free",
+    9: "blocked",
+    10: "free",
+    11: "free",
+    12: "blocked",
+    13: "free",
+    14: "blocked",
+    15: "free",
+    16: "free",
+    17: "blocked",
+    18: "free",
+    19: "blocked",
+    20: "free",
+  },
+  Mi: {
+    8: "free",
+    9: "free",
+    10: "blocked",
+    11: "free",
+    12: "free",
+    13: "blocked",
+    14: "free",
+    15: "free",
+    16: "blocked",
+    17: "free",
+    18: "free",
+    19: "free",
+    20: "blocked",
+  },
+  Do: {
+    8: "blocked",
+    9: "free",
+    10: "free",
+    11: "free",
+    12: "blocked",
+    13: "free",
+    14: "free",
+    15: "blocked",
+    16: "free",
+    17: "free",
+    18: "blocked",
+    19: "free",
+    20: "free",
+  },
+  Fr: {
+    8: "free",
+    9: "free",
+    10: "free",
+    11: "blocked",
+    12: "free",
+    13: "free",
+    14: "blocked",
+    15: "free",
+    16: "free",
+    17: "free",
+    18: "free",
+    19: "blocked",
+    20: "free",
+  },
+  Sa: {
+    8: "free",
+    9: "free",
+    10: "free",
+    11: "free",
+    12: "free",
+    13: "blocked",
+    14: "free",
+    15: "free",
+    16: "blocked",
+    17: "free",
+    18: "free",
+    19: "free",
+    20: "free",
+  },
+  So: {
+    8: "blocked",
+    9: "free",
+    10: "free",
+    11: "free",
+    12: "free",
+    13: "free",
+    14: "free",
+    15: "blocked",
+    16: "free",
+    17: "free",
+    18: "blocked",
+    19: "free",
+    20: "free",
+  },
 };
 
 export default function NewEventPage() {
@@ -51,8 +143,8 @@ export default function NewEventPage() {
 
   const group = state.groups.find((g) => g.id === groupId);
 
-  // Mock availability data
-  const availability = useMemo(() => generateMockAvailability(), []);
+  // Use static mock availability data
+  const availability = STATIC_MOCK_AVAILABILITY;
 
   // Get ideas for this group, sorted by votes
   const groupIdeas = useMemo(
@@ -114,7 +206,9 @@ export default function NewEventPage() {
     const dayIndex = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].indexOf(
       selectedDay,
     );
-    const daysUntilSelectedDay = (dayIndex - now.getDay() + 7) % 7 || 7;
+    // Monday is index 0, but getDay() returns 1 for Monday, so we need to adjust
+    const currentDayIndex = now.getDay() === 0 ? 6 : now.getDay() - 1; // Convert Sunday=0 to 6, Monday=1 to 0, etc.
+    const daysUntilSelectedDay = (dayIndex - currentDayIndex + 7) % 7 || 7;
     const eventDate = new Date(now);
     eventDate.setDate(now.getDate() + daysUntilSelectedDay);
     eventDate.setHours(selectedHour, 0, 0, 0);
@@ -122,7 +216,7 @@ export default function NewEventPage() {
     const newActivity = {
       id: `activity-${crypto.randomUUID()}`,
       groupId,
-      attractionId: attractionId || "",
+      attractionId: attractionId,
       customName,
       date: eventDate,
       status: "planned" as const,

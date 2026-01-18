@@ -58,7 +58,7 @@ export interface Comment {
 export interface Activity {
   id: string;
   groupId: string;
-  attractionId: string;
+  attractionId?: string;
   customName?: string;
   date: Date;
   status: "planned" | "completed" | "cancelled";
