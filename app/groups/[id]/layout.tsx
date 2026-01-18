@@ -33,6 +33,7 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
   const getActiveTab = () => {
     if (pathname.includes("/idea-store")) return "idea-store";
     if (pathname.includes("/events")) return "events";
+    if (pathname.includes("/badges")) return "badges";
     if (pathname.includes("/settings")) return "settings";
     return "home";
   };
@@ -88,6 +89,12 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
           title="Events"
           as={Link}
           href={`/groups/${groupId}/events`}
+        />
+        <Tab
+          key="badges"
+          title="Abzeichen"
+          as={Link}
+          href={`/groups/${groupId}/badges`}
         />
         <Tab
           key="settings"

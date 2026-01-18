@@ -18,6 +18,7 @@ export interface Group {
   createdAt: Date;
   ownerId: string;
   nextEventDate?: Date;
+  badges?: GroupBadge[]; // Group badges earned
 }
 
 export interface Attraction {
@@ -88,6 +89,15 @@ export interface Badge {
   name: string;
   description: string;
   icon: string;
+  earnedAt?: Date;
+}
+
+export interface GroupBadge {
+  id: string;
+  name: string;
+  description: string;
+  icon: string;
+  earned: boolean;
   earnedAt?: Date;
 }
 
