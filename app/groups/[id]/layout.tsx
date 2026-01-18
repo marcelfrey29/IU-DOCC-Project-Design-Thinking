@@ -18,6 +18,9 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
   // Find the group
   const group = state.groups.find((g) => g.id === groupId);
 
+  // Check if we're on a "new" page (fullscreen mode)
+  const isFullscreen = pathname.endsWith("/new");
+
   if (!group) {
     return (
       <div className="flex flex-col gap-4">
@@ -29,8 +32,14 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
     );
   }
 
+  // Render fullscreen without header and tabs
+  if (isFullscreen) {
+    return <>{children}</>;
+  }
+
   // Determine active tab based on pathname
   const getActiveTab = () => {
+    if (pathname.includes("/social-feed")) return "social-feed";
     if (pathname.includes("/idea-store")) return "idea-store";
     if (pathname.includes("/events")) return "events";
     if (pathname.includes("/badges")) return "badges";
@@ -77,6 +86,12 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
           title="Start"
           as={Link}
           href={`/groups/${groupId}/home`}
+        />
+        <Tab
+          key="social-feed"
+          title="Feed"
+          as={Link}
+          href={`/groups/${groupId}/social-feed`}
         />
         <Tab
           key="idea-store"

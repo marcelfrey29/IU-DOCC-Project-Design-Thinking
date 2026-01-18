@@ -5,6 +5,7 @@ import {
   Attraction,
   Group,
   Idea,
+  Post,
   User,
   UserStats,
 } from "@/types/app";
@@ -17,6 +18,7 @@ interface AppState {
   attractions: Attraction[];
   ideas: Idea[];
   activities: Activity[];
+  posts: Post[];
   userStats: Map<string, UserStats>;
   favoriteAttractions: string[]; // IDs of favorited attractions
 }
@@ -783,6 +785,129 @@ const initialState: AppState = {
       notes: "Jeder bringt etwas zum Grillen mit!",
       photos: [],
       createdAt: new Date("2026-01-15"),
+    },
+  ],
+  posts: [
+    // Group 1 posts
+    {
+      id: "post-1",
+      groupId: "group-1",
+      authorId: "user-1",
+      content:
+        "Heute war ein fantastischer Tag im Europa-Park! Die neuen Achterbahnen sind unglaublich. 🎢 #BesteDayEver",
+      activityId: "activity-g1-planned-1",
+      isPublic: true,
+      likes: ["user-2", "user-5", "user-4"],
+      createdAt: new Date("2026-01-16T20:30:00"),
+    },
+    {
+      id: "post-2",
+      groupId: "group-1",
+      authorId: "user-2",
+      content:
+        "Wer hat Lust auf die Kletterhalle nächste Woche? Ich möchte unbedingt die neue Route ausprobieren! 🧗",
+      isPublic: false,
+      likes: ["user-1", "user-4"],
+      createdAt: new Date("2026-01-15T14:00:00"),
+    },
+    {
+      id: "post-3",
+      groupId: "group-1",
+      authorId: "user-5",
+      content:
+        "Die letzte Klettersession war mega! Hat jemand Fotos gemacht? 📸",
+      activityId: "activity-g1-past-1",
+      isPublic: true,
+      likes: ["user-1", "user-2"],
+      createdAt: new Date("2025-12-16T10:00:00"),
+    },
+    {
+      id: "post-4",
+      groupId: "group-1",
+      authorId: "user-4",
+      content:
+        "Ich freue mich schon auf Phantasialand! Die Wettervorhersage sieht gut aus ☀️",
+      activityId: "activity-g1-planned-2",
+      isPublic: false,
+      likes: ["user-5"],
+      createdAt: new Date("2026-01-14T18:00:00"),
+    },
+    // Group 2 posts
+    {
+      id: "post-5",
+      groupId: "group-2",
+      authorId: "user-3",
+      content:
+        "Das Deutsche Museum hat eine neue Ausstellung eröffnet! Sehr empfehlenswert für alle Technikfans. 🔬",
+      activityId: "activity-g2-past-1",
+      isPublic: true,
+      likes: ["user-1", "user-6", "user-7"],
+      createdAt: new Date("2025-11-29T09:00:00"),
+    },
+    {
+      id: "post-6",
+      groupId: "group-2",
+      authorId: "user-6",
+      content:
+        "Das Konzert gestern Abend war einfach magisch. Die Akustik in der Philharmonie ist einzigartig! 🎵",
+      activityId: "activity-g2-past-2",
+      isPublic: true,
+      likes: ["user-3", "user-1"],
+      createdAt: new Date("2025-11-11T21:00:00"),
+    },
+    {
+      id: "post-7",
+      groupId: "group-2",
+      authorId: "user-1",
+      content:
+        "Die Hamburger Kunsthalle hat mich wieder begeistert. So viele Meisterwerke an einem Ort! 🎨",
+      activityId: "activity-g2-past-3",
+      isPublic: true,
+      likes: ["user-3", "user-6"],
+      createdAt: new Date("2025-10-21T16:00:00"),
+    },
+    {
+      id: "post-8",
+      groupId: "group-2",
+      authorId: "user-3",
+      content:
+        "Wer hat Interesse an einem Museumsbesuch nächsten Monat? Ich suche noch nach Inspirationen! 🏛️",
+      isPublic: false,
+      likes: ["user-1"],
+      createdAt: new Date("2026-01-13T11:00:00"),
+    },
+    // Group 3 posts
+    {
+      id: "post-9",
+      groupId: "group-3",
+      authorId: "user-2",
+      content:
+        "Der Grillabend am See wird episch! Ich bringe die Würstchen mit 🌭",
+      activityId: "activity-g3-planned-1",
+      isPublic: true,
+      likes: ["user-1", "user-5", "user-6"],
+      createdAt: new Date("2026-01-17T10:00:00"),
+    },
+    {
+      id: "post-10",
+      groupId: "group-3",
+      authorId: "user-6",
+      content:
+        "Wer bringt die Musik mit zum Grillabend? Wir brauchen gute Vibes! 🎶",
+      activityId: "activity-g3-planned-1",
+      isPublic: false,
+      likes: ["user-2", "user-5"],
+      createdAt: new Date("2026-01-16T15:00:00"),
+    },
+    {
+      id: "post-11",
+      groupId: "group-3",
+      authorId: "user-7",
+      content:
+        "Diese Gruppe macht einfach Spaß! Wann ist das nächste Event? 😊",
+      isPublic: true,
+      likes: ["user-1", "user-2", "user-4", "user-5"],
+      createdAt: new Date("2026-01-12T12:00:00"),
     },
   ],
   userStats: new Map(),
