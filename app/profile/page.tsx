@@ -5,6 +5,7 @@ import { Button } from "@heroui/button";
 import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Chip } from "@heroui/chip";
 import { Input, Textarea } from "@heroui/input";
+import { Link } from "@heroui/link";
 import { useState } from "react";
 
 import { useApp } from "@/contexts/app-context";
@@ -341,6 +342,13 @@ export default function ProfilePage() {
           </div>
         </CardBody>
       </Card>
+
+      {/* Notification Link */}
+      <div className="flex justify-center py-4">
+        <Link href="/profile/notifications" size="sm" underline="hover">
+          Benachrichtigungen
+        </Link>
+      </div>
     </div>
   );
 }
