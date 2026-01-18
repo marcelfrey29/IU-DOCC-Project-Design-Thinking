@@ -2,14 +2,14 @@
 
 import { BackIcon } from "@/components/icons";
 import { useApp } from "@/contexts/app-context";
-import { Attraction, Idea, User } from "@/types/app";
+import { Idea } from "@/types/app";
 import { Avatar } from "@heroui/avatar";
 import { Button } from "@heroui/button";
 import { Card, CardBody, CardHeader } from "@heroui/card";
+import { Chip } from "@heroui/chip";
+import { Textarea } from "@heroui/input";
 import { Radio, RadioGroup } from "@heroui/radio";
 import { Select, SelectItem } from "@heroui/select";
-import { Textarea } from "@heroui/input";
-import { Chip } from "@heroui/chip";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -31,14 +31,14 @@ const generateMockAvailabilityForDate = (
     .split("")
     .reduce((acc, char) => acc + char.charCodeAt(0), 0);
 
-  for (let hour = 8; hour <= 20; hour++) {
+  for (let hour = 6; hour <= 22; hour++) {
     // Generate pseudo-random availability based on date and hour
     const hourSeed = seed + hour;
-    const availableCount = (hourSeed % userIds.length) + 1; // At least 1 person available
+    const availableCount = (hourSeed % userIds.length);
     const shuffledUsers = [...userIds].sort(
       (a, b) =>
-        ((a.charCodeAt(0) + hourSeed) % 10) -
-        ((b.charCodeAt(0) + hourSeed) % 10),
+        ((a.charCodeAt(0) + hourSeed)) -
+        ((b.charCodeAt(0) + hourSeed)),
     );
     availability[hour] = {
       availableUserIds: shuffledUsers.slice(0, availableCount),
@@ -225,7 +225,7 @@ export default function NewEventPage() {
     return "bg-success text-success-foreground"; // Dark green for most/all available
   };
 
-  const hours = Array.from({ length: 13 }, (_, i) => i + 8); // 8-20
+  const hours = Array.from({ length: 24 }, (_, i) => i);
   const { daysInMonth, startingDayOfWeek, year, month } =
     getDaysInMonth(currentMonth);
   const weekDays = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -290,7 +290,7 @@ export default function NewEventPage() {
 
               {/* Empty cells for days before month starts */}
               {Array.from({ length: startingDayOfWeek }).map((_, index) => (
-                <div key={`empty-${index}`} className="aspect-square" />
+                <div key={`empty-${index}`} className="" />
               ))}
 
               {/* Calendar days */}
@@ -308,9 +308,8 @@ export default function NewEventPage() {
                     size="sm"
                     variant={isSelected ? "solid" : "flat"}
                     color={isSelected ? "primary" : "default"}
-                    className={`aspect-square p-0 min-w-0 ${
-                      isCurrentDay && !isSelected ? "ring-2 ring-primary" : ""
-                    } ${isPast ? "opacity-50" : ""}`}
+                    className={`aspect-square p-0 min-w-0 ml-auto mr-auto ${isCurrentDay && !isSelected ? "ring-2 ring-danger" : ""
+                      } ${isPast ? "opacity-50" : ""}`}
                     onPress={() => setSelectedDate(date)}
                   >
                     {day}
@@ -321,7 +320,7 @@ export default function NewEventPage() {
           </div>
 
           {/* Time slots with availability */}
-          <div className="space-y-2">
+          <div className="space-y-2 mt-2">
             <p className="text-sm font-medium">
               Verfügbarkeit am {formatSelectedDate(selectedDate)}:
             </p>
@@ -334,8 +333,8 @@ export default function NewEventPage() {
                 const isSelected = selectedHour === hour;
                 const availableUsers = hourAvailability
                   ? state.users.filter((u) =>
-                      hourAvailability.availableUserIds.includes(u.id),
-                    )
+                    hourAvailability.availableUserIds.includes(u.id),
+                  )
                   : [];
 
                 return (
@@ -343,7 +342,7 @@ export default function NewEventPage() {
                     key={hour}
                     size="sm"
                     variant="flat"
-                    className={`flex flex-col items-center gap-1 h-auto py-2 ${getAvailabilityColor(
+                    className={`flex flex-col items-center gap-0 h-auto py-2 ${getAvailabilityColor(
                       availableCount,
                       totalCount,
                       isSelected,
@@ -352,29 +351,31 @@ export default function NewEventPage() {
                   >
                     <span className="text-xs font-semibold">{hour}:00</span>
                     <div className="flex -space-x-1">
-                      {availableUsers.slice(0, 3).map((user) => (
-                        <Avatar
-                          key={user.id}
-                          className="w-4 h-4 text-tiny ring-1 ring-background"
-                          name={user.name}
-                          size="sm"
-                          src={user.avatar}
-                        />
-                      ))}
-                      {availableCount > 3 && (
-                        <div className="w-4 h-4 rounded-full bg-default-300 flex items-center justify-center text-tiny ring-1 ring-background">
-                          +{availableCount - 3}
-                        </div>
-                      )}
+                      <span className="flex -space-x-1 mr-4">
+                        {availableUsers.slice(0, 3).map((user) => (
+                          <Avatar
+                            key={user.id}
+                            className="w-4 h-4 text-tiny ring-1 ring-background"
+                            name={user.name}
+                            size="sm"
+                            src={user.avatar}
+                          />
+                        ))}
+                        {availableCount > 3 && (
+                          <div className="w-4 h-4 rounded-full bg-default-300 flex items-center justify-center text-tiny ring-1 ring-background">
+                            +{availableCount - 3}
+                          </div>
+                        )}
+                      </span>
+                      <span className={`text-xs ${availableCount > 0 ? "pl-2" : ""}`}>
+                        ({availableCount}/{totalCount})
+                      </span>
                     </div>
-                    <span className="text-xs">
-                      {availableCount}/{totalCount}
-                    </span>
                   </Button>
                 );
               })}
             </div>
-            <div className="flex gap-4 text-xs text-default-500 mt-2">
+            {/* <div className="flex gap-4 text-xs text-default-500 mt-2">
               <div className="flex items-center gap-1">
                 <div className="w-3 h-3 rounded bg-success" />
                 <span>Alle verfügbar</span>
@@ -391,7 +392,7 @@ export default function NewEventPage() {
                 <div className="w-3 h-3 rounded bg-default-100" />
                 <span>Niemand verfügbar</span>
               </div>
-            </div>
+            </div> */}
           </div>
 
           <Chip color="primary" variant="flat" className="mt-2">
