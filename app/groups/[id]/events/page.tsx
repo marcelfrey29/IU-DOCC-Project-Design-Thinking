@@ -35,7 +35,8 @@ export default function EventsPage() {
       .sort((a, b) => b.date.getTime() - a.date.getTime());
 
     const upcomingEvent = future[0] || null;
-    const plannedEvents = future.slice(1);
+    // Planned events now include the upcoming event (all future events)
+    const plannedEvents = future;
 
     return { upcomingEvent, plannedEvents, pastEvents: past };
   }, [state.activities, groupId]);
@@ -86,14 +87,50 @@ export default function EventsPage() {
   };
 
   const renderEventCard = (activity: Activity, isUpcoming = false) => {
-    const attendees = state.users.filter((user) =>
-      activity.attendees.includes(user.id),
+    // Get only participants who accepted
+    const acceptedParticipants = state.users.filter((user) => {
+      const participation = activity.participation?.find(
+        (p) => p.userId === user.id,
+      );
+      return participation?.status === "accepted";
+    });
+
+    // Get current user participation status
+    const currentUserParticipation = activity.participation?.find(
+      (p) => p.userId === state.currentUser.id,
     );
+    const currentUserStatus = currentUserParticipation?.status || "no_response";
+
+    const getParticipationStatusLabel = (
+      status: "accepted" | "declined" | "no_response",
+    ) => {
+      switch (status) {
+        case "accepted":
+          return "Zugesagt";
+        case "declined":
+          return "Abgesagt";
+        default:
+          return "Keine Antwort";
+      }
+    };
+
+    const getParticipationStatusColor = (
+      status: "accepted" | "declined" | "no_response",
+    ): "success" | "danger" | "default" => {
+      switch (status) {
+        case "accepted":
+          return "success";
+        case "declined":
+          return "danger";
+        default:
+          return "default";
+      }
+    };
 
     return (
       <Card
         key={activity.id}
-        className={`cursor-pointer hover:scale-[1.02] transition-transform ${isUpcoming ? "border-2 border-primary" : ""}`}
+        className={`cursor-pointer hover:scale-[1.02] transition-transform w-full ${isUpcoming ? "border-2 border-primary" : ""}`}
         isPressable
         onPress={() => router.push(`/groups/${groupId}/events/${activity.id}`)}
       >
@@ -127,10 +164,10 @@ export default function EventsPage() {
               {activity.notes}
             </p>
           )}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="text-sm text-default-500">Teilnehmer:</span>
             <div className="flex -space-x-2">
-              {attendees.slice(0, 5).map((attendee) => (
+              {acceptedParticipants.slice(0, 5).map((attendee) => (
                 <Avatar
                   key={attendee.id}
                   className="w-6 h-6 text-tiny ring-2 ring-background"
@@ -139,12 +176,20 @@ export default function EventsPage() {
                   src={attendee.avatar}
                 />
               ))}
-              {attendees.length > 5 && (
+              {acceptedParticipants.length > 5 && (
                 <div className="w-6 h-6 rounded-full bg-default-200 flex items-center justify-center text-tiny ring-2 ring-background">
-                  +{attendees.length - 5}
+                  +{acceptedParticipants.length - 5}
                 </div>
               )}
             </div>
+            <Chip
+              size="sm"
+              color={getParticipationStatusColor(currentUserStatus)}
+              variant="flat"
+              className="ml-auto"
+            >
+              Du: {getParticipationStatusLabel(currentUserStatus)}
+            </Chip>
           </div>
         </CardBody>
       </Card>

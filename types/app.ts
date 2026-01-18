@@ -64,6 +64,7 @@ export interface Activity {
   id: string;
   groupId: string;
   attractionId?: string;
+  ideaId?: string; // Reference to idea from idea store
   customName?: string;
   date: Date;
   status: "planned" | "completed" | "cancelled";
