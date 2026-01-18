@@ -236,12 +236,12 @@ export default function NewEventPage() {
   const weekDays = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 
   return (
-    <div className="flex flex-col gap-4 pb-4">
+    <div className="flex flex-col gap-4 pb-4 mt-2">
       <div className="flex items-center gap-3">
         <Button
           isIconOnly
           size="sm"
-          variant="flat"
+          variant="light"
           onPress={() => router.push(`/groups/${groupId}/events`)}
         >
           <BackIcon className="w-5 h-5" />
@@ -313,9 +313,8 @@ export default function NewEventPage() {
                     size="sm"
                     variant={isSelected ? "solid" : "flat"}
                     color={isSelected ? "primary" : "default"}
-                    className={`aspect-square p-0 min-w-0 ml-auto mr-auto ${
-                      isCurrentDay && !isSelected ? "ring-2 ring-danger" : ""
-                    } ${isPast ? "opacity-50" : ""}`}
+                    className={`aspect-square p-0 min-w-0 ml-auto mr-auto ${isCurrentDay && !isSelected ? "ring-2 ring-danger" : ""
+                      } ${isPast ? "opacity-50" : ""}`}
                     onPress={() => setSelectedDate(date)}
                   >
                     {day}
@@ -339,8 +338,8 @@ export default function NewEventPage() {
                 const isSelected = selectedHour === hour;
                 const availableUsers = hourAvailability
                   ? state.users.filter((u) =>
-                      hourAvailability.availableUserIds.includes(u.id),
-                    )
+                    hourAvailability.availableUserIds.includes(u.id),
+                  )
                   : [];
 
                 return (

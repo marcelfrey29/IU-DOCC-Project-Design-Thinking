@@ -44,7 +44,7 @@ export default function RootLayout({
         <Providers themeProps={{ attribute: "class", defaultTheme: "light" }}>
           <div className="relative flex flex-col h-screen">
             <TitleBar />
-            <main className="flex-1 overflow-y-auto pb-20 px-4 pt-4 max-w-lg mx-auto w-full">
+            <main className="flex-1 overflow-y-auto pb-20 px-4 max-w-lg mx-auto w-full">
               {children}
             </main>
             <BottomNav />

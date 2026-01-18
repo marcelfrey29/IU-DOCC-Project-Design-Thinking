@@ -1,5 +1,6 @@
 "use client";
 
+import { GroupSelectionModal } from "@/components/group-selection-modal";
 import {
   BackIcon,
   HeartFilledIcon,
@@ -8,7 +9,6 @@ import {
   PlusCircleIcon,
   StarIcon,
 } from "@/components/icons";
-import { GroupSelectionModal } from "@/components/group-selection-modal";
 import { useApp } from "@/contexts/app-context";
 import { Button } from "@heroui/button";
 import { Chip } from "@heroui/chip";
@@ -65,10 +65,10 @@ export default function ActivityDetailPage() {
   };
 
   return (
-    <div className="flex flex-col gap-4 pb-4">
+    <div className="flex flex-col gap-4 pb-4 mt-2">
       <div className="flex items-center gap-3">
         <Link href="/activities">
-          <Button isIconOnly size="sm" variant="flat">
+          <Button isIconOnly size="sm" variant="light">
             <BackIcon className="w-5 h-5" />
           </Button>
         </Link>
@@ -78,7 +78,7 @@ export default function ActivityDetailPage() {
             isIconOnly
             color={isFavorite ? "danger" : "default"}
             size="sm"
-            variant="flat"
+            variant="light"
             onPress={toggleFavorite}
           >
             {isFavorite ? (
@@ -91,7 +91,7 @@ export default function ActivityDetailPage() {
             isIconOnly
             color="primary"
             size="sm"
-            variant="flat"
+            variant="light"
             onPress={addToGroupIdeaStore}
           >
             <PlusCircleIcon size={22} />

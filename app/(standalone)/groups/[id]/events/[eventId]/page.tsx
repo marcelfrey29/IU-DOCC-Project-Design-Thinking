@@ -8,6 +8,7 @@ import { Card, CardBody, CardHeader } from "@heroui/card";
 import { Chip } from "@heroui/chip";
 import { Divider } from "@heroui/divider";
 import { Image } from "@heroui/image";
+import { Textarea } from "@heroui/input";
 import {
   Modal,
   ModalBody,
@@ -15,7 +16,6 @@ import {
   ModalFooter,
   ModalHeader,
 } from "@heroui/modal";
-import { Textarea } from "@heroui/input";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -341,13 +341,13 @@ export default function EventDetailPage() {
   }, [membersWithStatus]);
 
   return (
-    <div className="flex flex-col gap-4 p-4 pb-8">
+    <div className="flex flex-col gap-4 pb-8 mt-2">
       {/* Header with back button */}
       <div className="flex items-center gap-3">
         <Button
           isIconOnly
           size="sm"
-          variant="flat"
+          variant="light"
           onPress={() => router.push(`/groups/${groupId}/events`)}
         >
           <BackIcon className="w-5 h-5" />

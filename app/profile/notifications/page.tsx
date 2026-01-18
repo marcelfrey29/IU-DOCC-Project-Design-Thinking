@@ -35,9 +35,9 @@ export default function NotificationsPage() {
   );
 
   return (
-    <div className="flex flex-col gap-6 pb-4">
+    <div className="flex flex-col pb-4 mt-2">
       {/* Header */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
         <Button
           isIconOnly
           size="sm"
@@ -62,9 +62,9 @@ export default function NotificationsPage() {
       </div>
 
       {/* Motivational Notifications */}
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col mt-2">
         <h2 className="text-lg font-semibold">Motivationen</h2>
-        <p>Motivation weil man sich schon lange nicht mehr gesehen hat:</p>
+        <p className="mb-1">Motivation weil man sich schon lange nicht mehr gesehen hat:</p>
         <div className="flex flex-col gap-3">
           {sampleGroup && (
             <Alert
@@ -86,7 +86,7 @@ export default function NotificationsPage() {
             />
           )}
         </div>
-        <p>Motivation basierend auf vergangenen Treffen:</p>
+        <p className="mt-4 mb-1">Motivation basierend auf vergangenen Treffen:</p>
         <div className="flex flex-col gap-3">
           {sampleAttraction && (
             <Alert
@@ -99,7 +99,7 @@ export default function NotificationsPage() {
           )}
         </div>
 
-        <p>Weitere Motivation:</p>
+        <p className="mt-4 mb-1">Weitere Motivation:</p>
         <div className="flex flex-col gap-3">
           {sampleAttraction && (
             <Alert
@@ -129,11 +129,11 @@ export default function NotificationsPage() {
         </div>
       </div>
 
-      <Divider />
+      <Divider className="mt-4 mb-4" />
 
       {/* General App Notifications */}
-      <div className="flex flex-col gap-4">
-        <h2 className="text-lg font-semibold">Neuigkeiten</h2>
+      <div className="flex flex-col">
+        <h2 className="text-lg font-semibold mb-1">Neuigkeiten</h2>
         <div className="flex flex-col gap-3">
           {sampleGroup2 && (
             <Alert

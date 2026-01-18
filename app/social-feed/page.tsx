@@ -78,12 +78,12 @@ export default function SocialFeedPage() {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col mt-2">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Social Feed</h1>
+        <h1 className="text-2xl font-bold mb-1">Social Feed</h1>
       </div>
 
-      <p className="text-default-500 text-sm">
+      <p className="text-default-500 text-sm mb-2">
         Entdecke öffentliche Beiträge von allen Gruppen
       </p>
 

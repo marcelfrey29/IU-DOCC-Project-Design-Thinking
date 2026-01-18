@@ -72,12 +72,12 @@ export default function NewIdeaPage() {
   };
 
   return (
-    <div className="flex flex-col gap-4 pb-4">
+    <div className="flex flex-col gap-4 pb-4 mt-2">
       <div className="flex items-center gap-3">
         <Button
           isIconOnly
           size="sm"
-          variant="flat"
+          variant="light"
           onPress={() => router.push(`/groups/${groupId}/idea-store`)}
         >
           <BackIcon className="w-5 h-5" />
