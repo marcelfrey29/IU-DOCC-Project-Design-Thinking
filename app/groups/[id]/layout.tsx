@@ -43,7 +43,6 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
     if (pathname.includes("/idea-store")) return "idea-store";
     if (pathname.includes("/events")) return "events";
     if (pathname.includes("/badges")) return "badges";
-    if (pathname.includes("/settings")) return "settings";
     return "home";
   };
 
@@ -113,12 +112,6 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
               as={Link}
               href={`/groups/${groupId}/badges`}
             />
-        <Tab
-          key="settings"
-          title="Einstellungen"
-          as={Link}
-          href={`/groups/${groupId}/settings`}
-        />
           </Tabs>
 
         </div>
