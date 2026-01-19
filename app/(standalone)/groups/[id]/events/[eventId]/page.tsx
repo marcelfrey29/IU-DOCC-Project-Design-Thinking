@@ -2,6 +2,7 @@
 
 import { BackIcon } from "@/components/icons";
 import { useApp } from "@/contexts/app-context";
+import { Attraction } from "@/types/app";
 import { Avatar } from "@heroui/avatar";
 import { Button } from "@heroui/button";
 import { Card, CardBody, CardHeader } from "@heroui/card";
@@ -19,6 +20,20 @@ import {
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
+
+type ActivityDetails = {
+  name: string;
+  description: string | null;
+  category: string | null;
+  location: string | null;
+  image: string | null;
+  priceRange?: string;
+  operatingHours?: string;
+  features?: string[];
+  rating?: number;
+  attraction: Attraction | null;
+  fromIdea: boolean;
+};
 
 export default function EventDetailPage() {
   const { state, setState } = useApp();
@@ -70,7 +85,7 @@ export default function EventDetailPage() {
     }).format(date);
   };
 
-  const getActivityDetails = () => {
+  const getActivityDetails = (): ActivityDetails => {
     // Check if this is from an idea store
     if (event.ideaId) {
       const idea = state.ideas.find((i) => i.id === event.ideaId);

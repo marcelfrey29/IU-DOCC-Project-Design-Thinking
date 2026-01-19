@@ -297,7 +297,7 @@ export default function ActivitiesPage() {
                 }}
               >
                 {categories.map((category) => (
-                  <SelectItem key={category} value={category}>
+                  <SelectItem key={category}>
                     {category}
                   </SelectItem>
                 ))}
@@ -312,7 +312,7 @@ export default function ActivitiesPage() {
                 }}
               >
                 {regions.map((region) => (
-                  <SelectItem key={region} value={region}>
+                  <SelectItem key={region}>
                     {region}
                   </SelectItem>
                 ))}
