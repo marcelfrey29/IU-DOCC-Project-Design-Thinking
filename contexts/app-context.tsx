@@ -911,7 +911,13 @@ const initialState: AppState = {
     },
   ],
   userStats: new Map(),
-  favoriteAttractions: [],
+  favoriteAttractions: [
+    "attr-1", // Europa-Park Rust
+    "attr-2", // Deutsches Museum München
+    "attr-4", // Miniatur Wunderland Hamburg
+    "attr-7", // Phantasialand Brühl
+    "attr-11", // Neuschwanstein Schloss
+  ],
 };
 
 export function AppProvider({ children }: { children: ReactNode }) {
