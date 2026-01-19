@@ -38,7 +38,7 @@ export default function GroupsPage() {
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 mt-2">
       <div className="flex justify-between items-center">
         <h1 className="text-2xl font-bold">Gruppen</h1>
         <Button

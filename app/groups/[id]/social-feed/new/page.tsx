@@ -2,9 +2,9 @@
 
 import { Button } from "@heroui/button";
 import { Card, CardBody } from "@heroui/card";
+import { Textarea } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
 import { Switch } from "@heroui/switch";
-import { Textarea } from "@heroui/input";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -55,7 +55,7 @@ export default function NewPostPage() {
   }
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-4 mt-2">
       <div className="flex items-center gap-3">
         <Button
           isIconOnly
@@ -112,8 +112,8 @@ export default function NewPostPage() {
               {groupActivities.map((activity) => {
                 const attraction = activity.attractionId
                   ? state.attractions.find(
-                      (a) => a.id === activity.attractionId,
-                    )
+                    (a) => a.id === activity.attractionId,
+                  )
                   : null;
                 const name = attraction?.name || activity.customName || "Event";
                 const date = activity.date.toLocaleDateString("de-DE");

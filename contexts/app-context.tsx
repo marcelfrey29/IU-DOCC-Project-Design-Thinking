@@ -34,28 +34,28 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 const initialState: AppState = {
   currentUser: {
     id: "user-1",
-    name: "Alex Rivers",
+    name: "Alex Richter",
     email: "alex@example.com",
     avatar: "",
-    bio: "Urban explorer and digital native who loves discovering new places",
+    bio: "Stadterkunder und Digital Native, der es liebt, neue Orte zu entdecken",
   },
   users: [
     {
       id: "user-1",
-      name: "Alex Rivers",
+      name: "Alex Richter",
       email: "alex@example.com",
       avatar: "",
     },
     {
       id: "user-2",
-      name: "Emily Carter",
-      email: "emily@example.com",
+      name: "Emma Klein",
+      email: "emma@example.com",
       avatar: "",
     },
     {
       id: "user-3",
-      name: "Katie Miller",
-      email: "katie@example.com",
+      name: "Katharina Meyer",
+      email: "katharina@example.com",
       avatar: "",
     },
     {
@@ -86,8 +86,8 @@ const initialState: AppState = {
   groups: [
     {
       id: "group-1",
-      name: "Adventure Seekers",
-      description: "Group for thrill-seekers and outdoor enthusiasts",
+      name: "Abenteuer-Freunde",
+      description: "Gruppe für Adrenalinjunkies und Outdoor-Enthusiasten",
       type: "adventure",
       members: ["user-1", "user-2", "user-4", "user-5"],
       createdAt: new Date("2025-10-15"),
@@ -96,8 +96,8 @@ const initialState: AppState = {
     },
     {
       id: "group-2",
-      name: "Culture Club",
-      description: "Exploring museums, theaters, and cultural events together",
+      name: "Kultur-Entdecker",
+      description: "Gemeinsam Museen, Theater und kulturelle Events erleben",
       type: "culture",
       members: ["user-1", "user-3", "user-6"],
       createdAt: new Date("2025-11-20"),
@@ -106,8 +106,8 @@ const initialState: AppState = {
     },
     {
       id: "group-3",
-      name: "Weekend Warriors",
-      description: "Making the most of our weekends with fun activities",
+      name: "Wochenend-Krieger",
+      description: "Das Beste aus unseren Wochenenden mit tollen Aktivitäten machen",
       type: "social",
       members: ["user-1", "user-2", "user-4", "user-5", "user-6", "user-7"],
       createdAt: new Date("2025-09-05"),
@@ -911,7 +911,13 @@ const initialState: AppState = {
     },
   ],
   userStats: new Map(),
-  favoriteAttractions: [],
+  favoriteAttractions: [
+    "attr-1", // Europa-Park Rust
+    "attr-2", // Deutsches Museum München
+    "attr-4", // Miniatur Wunderland Hamburg
+    "attr-7", // Phantasialand Brühl
+    "attr-11", // Neuschwanstein Schloss
+  ],
 };
 
 export function AppProvider({ children }: { children: ReactNode }) {

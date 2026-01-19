@@ -43,82 +43,79 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
     if (pathname.includes("/idea-store")) return "idea-store";
     if (pathname.includes("/events")) return "events";
     if (pathname.includes("/badges")) return "badges";
-    if (pathname.includes("/settings")) return "settings";
     return "home";
   };
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-3">
-        <Button
-          isIconOnly
-          size="sm"
-          variant="light"
-          onPress={() => router.push("/groups")}
-        >
-          <svg
-            className="w-5 h-5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+    <div>
+      <div className="top-0 sticky z-1000 bg-background -mx-4 px-4 pt-2 pb-2">
+        <div className="flex flex-col">
+          <div className="flex items-center mb-1">
+            <Button
+              isIconOnly
+              size="sm"
+              variant="light"
+              onPress={() => router.push("/groups")}
+            >
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M15 19l-7-7 7-7"
+                />
+              </svg>
+            </Button>
+            <h1 className="text-2xl font-bold">{group.name}</h1>
+          </div>
+
+          <Tabs
+            selectedKey={getActiveTab()}
+            aria-label="Group navigation"
+            classNames={{
+              tabList: "w-full",
+              tab: "flex-1",
+            }}
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 19l-7-7 7-7"
+            <Tab
+              key="home"
+              title="Start"
+              as={Link}
+              href={`/groups/${groupId}/home`}
             />
-          </svg>
-        </Button>
-        <h1 className="text-2xl font-bold">{group.name}</h1>
+            <Tab
+              key="social-feed"
+              title="Feed"
+              as={Link}
+              href={`/groups/${groupId}/social-feed`}
+            />
+            <Tab
+              key="idea-store"
+              title="Ideen"
+              as={Link}
+              href={`/groups/${groupId}/idea-store`}
+            />
+            <Tab
+              key="events"
+              title="Events"
+              as={Link}
+              href={`/groups/${groupId}/events`}
+            />
+            <Tab
+              key="badges"
+              title="Abzeichen"
+              as={Link}
+              href={`/groups/${groupId}/badges`}
+            />
+          </Tabs>
+
+        </div>
       </div>
-
-      <Tabs
-        selectedKey={getActiveTab()}
-        aria-label="Group navigation"
-        classNames={{
-          tabList: "w-full",
-          tab: "flex-1",
-        }}
-      >
-        <Tab
-          key="home"
-          title="Start"
-          as={Link}
-          href={`/groups/${groupId}/home`}
-        />
-        <Tab
-          key="social-feed"
-          title="Feed"
-          as={Link}
-          href={`/groups/${groupId}/social-feed`}
-        />
-        <Tab
-          key="idea-store"
-          title="Ideen"
-          as={Link}
-          href={`/groups/${groupId}/idea-store`}
-        />
-        <Tab
-          key="events"
-          title="Events"
-          as={Link}
-          href={`/groups/${groupId}/events`}
-        />
-        <Tab
-          key="badges"
-          title="Abzeichen"
-          as={Link}
-          href={`/groups/${groupId}/badges`}
-        />
-        <Tab
-          key="settings"
-          title="Einstellungen"
-          as={Link}
-          href={`/groups/${groupId}/settings`}
-        />
-      </Tabs>
-
       <div className="mt-2">{children}</div>
     </div>
   );
