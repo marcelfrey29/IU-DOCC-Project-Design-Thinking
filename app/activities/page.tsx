@@ -214,11 +214,16 @@ export default function ActivitiesPage() {
       <div className="flex flex-col gap-4 pb-4 mt-2">
         <div className="flex flex-col gap-4">
           {displayedAttractions.map((attraction) => {
-            const isFavorite = state.favoriteAttractions.includes(attraction.id);
+            const isFavorite = state.favoriteAttractions.includes(
+              attraction.id,
+            );
             return (
               <Card key={attraction.id} className="w-full">
                 <CardHeader className="p-0">
-                  <Link className="w-full" href={`/activities/${attraction.id}`}>
+                  <Link
+                    className="w-full"
+                    href={`/activities/${attraction.id}`}
+                  >
                     <Image
                       alt={attraction.name}
                       className="object-cover w-full"
@@ -297,9 +302,7 @@ export default function ActivitiesPage() {
                 }}
               >
                 {categories.map((category) => (
-                  <SelectItem key={category}>
-                    {category}
-                  </SelectItem>
+                  <SelectItem key={category}>{category}</SelectItem>
                 ))}
               </Select>
               <Select
@@ -312,9 +315,7 @@ export default function ActivitiesPage() {
                 }}
               >
                 {regions.map((region) => (
-                  <SelectItem key={region}>
-                    {region}
-                  </SelectItem>
+                  <SelectItem key={region}>{region}</SelectItem>
                 ))}
               </Select>
               <Button
@@ -322,7 +323,9 @@ export default function ActivitiesPage() {
                 variant={showFavoritesOnly ? "solid" : "flat"}
                 onPress={() => setShowFavoritesOnly(!showFavoritesOnly)}
               >
-                {showFavoritesOnly ? "Zeige Favoriten" : "Nur Favoriten anzeigen"}
+                {showFavoritesOnly
+                  ? "Zeige Favoriten"
+                  : "Nur Favoriten anzeigen"}
               </Button>
             </ModalBody>
             <ModalFooter>

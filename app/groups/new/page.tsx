@@ -130,9 +130,7 @@ export default function NewGroupPage() {
               }}
             >
               {groupTypes.map((groupType) => (
-                <SelectItem key={groupType.key}>
-                  {groupType.label}
-                </SelectItem>
+                <SelectItem key={groupType.key}>{groupType.label}</SelectItem>
               ))}
             </Select>
 
@@ -144,9 +142,7 @@ export default function NewGroupPage() {
               onSelectionChange={handleMemberSelection}
             >
               {availableUsers.map((user) => (
-                <SelectItem key={user.id}>
-                  {user.name}
-                </SelectItem>
+                <SelectItem key={user.id}>{user.name}</SelectItem>
               ))}
             </Select>
 

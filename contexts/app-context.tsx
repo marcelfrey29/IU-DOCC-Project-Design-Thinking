@@ -107,7 +107,8 @@ const initialState: AppState = {
     {
       id: "group-3",
       name: "Wochenend-Krieger",
-      description: "Das Beste aus unseren Wochenenden mit tollen Aktivitäten machen",
+      description:
+        "Das Beste aus unseren Wochenenden mit tollen Aktivitäten machen",
       type: "social",
       members: ["user-1", "user-2", "user-4", "user-5", "user-6", "user-7"],
       createdAt: new Date("2025-09-05"),

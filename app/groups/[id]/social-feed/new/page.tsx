@@ -112,8 +112,8 @@ export default function NewPostPage() {
               {groupActivities.map((activity) => {
                 const attraction = activity.attractionId
                   ? state.attractions.find(
-                    (a) => a.id === activity.attractionId,
-                  )
+                      (a) => a.id === activity.attractionId,
+                    )
                   : null;
                 const name = attraction?.name || activity.customName || "Event";
                 const date = activity.date.toLocaleDateString("de-DE");
