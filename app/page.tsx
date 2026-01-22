@@ -17,7 +17,9 @@ export default function Home() {
   const nextEvent = useMemo(() => {
     const now = new Date();
     const upcomingActivities = state.activities
-      .filter((activity) => activity.status === "planned" && activity.date > now)
+      .filter(
+        (activity) => activity.status === "planned" && activity.date > now,
+      )
       .sort((a, b) => a.date.getTime() - b.date.getTime());
 
     if (upcomingActivities.length === 0) return null;
@@ -84,7 +86,9 @@ export default function Home() {
   return (
     <div className="flex flex-col gap-8 mt-4 mb-8">
       <div>
-        <h1 className="text-2xl font-bold">Willkommen zurück, {state.currentUser.name.split(" ")[0]}!</h1>
+        <h1 className="text-2xl font-bold">
+          Willkommen zurück, {state.currentUser.name.split(" ")[0]}!
+        </h1>
         <p className="text-default-500">
           Dein persönlicher Überblick über alles, was gerade passiert.
         </p>
@@ -114,7 +118,8 @@ export default function Home() {
                       {nextEvent.group?.name}
                     </p>
                     <h3 className="text-lg font-semibold">
-                      {nextEvent.attraction?.name || nextEvent.activity.customName}
+                      {nextEvent.attraction?.name ||
+                        nextEvent.activity.customName}
                     </h3>
                     <p className="text-sm text-default-500 mt-1">
                       📅 {formatDate(nextEvent.activity.date)}

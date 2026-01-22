@@ -63,11 +63,11 @@ export default function NewGroupPage() {
     (user) => user.id !== state.currentUser.id,
   );
 
-  const handleMemberSelection = (keys: "all" | Set<string>) => {
+  const handleMemberSelection = (keys: "all" | Set<React.Key>) => {
     if (keys === "all") {
       setSelectedMembers(new Set(availableUsers.map((u) => u.id)));
     } else {
-      setSelectedMembers(keys);
+      setSelectedMembers(new Set(Array.from(keys).map(String)));
     }
   };
 
@@ -130,9 +130,7 @@ export default function NewGroupPage() {
               }}
             >
               {groupTypes.map((groupType) => (
-                <SelectItem key={groupType.key} value={groupType.value}>
-                  {groupType.label}
-                </SelectItem>
+                <SelectItem key={groupType.key}>{groupType.label}</SelectItem>
               ))}
             </Select>
 
@@ -144,9 +142,7 @@ export default function NewGroupPage() {
               onSelectionChange={handleMemberSelection}
             >
               {availableUsers.map((user) => (
-                <SelectItem key={user.id} value={user.id}>
-                  {user.name}
-                </SelectItem>
+                <SelectItem key={user.id}>{user.name}</SelectItem>
               ))}
             </Select>
 

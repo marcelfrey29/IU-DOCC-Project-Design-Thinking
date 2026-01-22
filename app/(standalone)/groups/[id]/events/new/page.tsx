@@ -313,8 +313,9 @@ export default function NewEventPage() {
                     size="sm"
                     variant={isSelected ? "solid" : "flat"}
                     color={isSelected ? "primary" : "default"}
-                    className={`aspect-square p-0 min-w-0 ml-auto mr-auto ${isCurrentDay && !isSelected ? "ring-2 ring-danger" : ""
-                      } ${isPast ? "opacity-50" : ""}`}
+                    className={`aspect-square p-0 min-w-0 ml-auto mr-auto ${
+                      isCurrentDay && !isSelected ? "ring-2 ring-danger" : ""
+                    } ${isPast ? "opacity-50" : ""}`}
                     onPress={() => setSelectedDate(date)}
                   >
                     {day}
@@ -338,8 +339,8 @@ export default function NewEventPage() {
                 const isSelected = selectedHour === hour;
                 const availableUsers = hourAvailability
                   ? state.users.filter((u) =>
-                    hourAvailability.availableUserIds.includes(u.id),
-                  )
+                      hourAvailability.availableUserIds.includes(u.id),
+                    )
                   : [];
 
                 return (

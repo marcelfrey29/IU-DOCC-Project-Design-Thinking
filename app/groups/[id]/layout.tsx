@@ -113,7 +113,6 @@ export default function GroupLayout({ children }: { children: ReactNode }) {
               href={`/groups/${groupId}/badges`}
             />
           </Tabs>
-
         </div>
       </div>
       <div className="mt-2">{children}</div>

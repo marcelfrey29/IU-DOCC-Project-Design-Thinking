@@ -13,7 +13,13 @@ import { useMemo, useState } from "react";
 import { HeartFilledIcon, HeartIcon } from "@/components/icons";
 import { useApp } from "@/contexts/app-context";
 import { Activity, GroupBadge } from "@/types/app";
-import { Modal, ModalBody, ModalContent, ModalFooter, ModalHeader } from "@heroui/modal";
+import {
+  Modal,
+  ModalBody,
+  ModalContent,
+  ModalFooter,
+  ModalHeader,
+} from "@heroui/modal";
 
 export default function GroupHomePage() {
   const { state, setState } = useApp();
@@ -229,12 +235,12 @@ export default function GroupHomePage() {
       groups: prevState.groups.map((g) =>
         g.id === groupId
           ? {
-            ...g,
-            name: editName.trim() || g.name,
-            description: editDescription.trim() || g.description,
-            type: editType || g.type,
-            members: updatedMembers,
-          }
+              ...g,
+              name: editName.trim() || g.name,
+              description: editDescription.trim() || g.description,
+              type: editType || g.type,
+              members: updatedMembers,
+            }
           : g,
       ),
     }));
@@ -274,17 +280,14 @@ export default function GroupHomePage() {
         <CardBody>
           <div className="flex items-start justify-between mb-2">
             <h2 className="text-lg font-semibold">Über</h2>
-            <Button
-              size="sm"
-              variant="flat"
-              onPress={handleOpenEditModal}
-            >
+            <Button size="sm" variant="flat" onPress={handleOpenEditModal}>
               Bearbeiten
             </Button>
           </div>
           <p className="text-default-600 mb-3">{group.description}</p>
           <Chip size="sm" variant="flat" color="primary">
-            {groupTypes.find((t) => t.value === group.type)?.label || group.type}
+            {groupTypes.find((t) => t.value === group.type)?.label ||
+              group.type}
           </Chip>
         </CardBody>
       </Card>
@@ -311,8 +314,9 @@ export default function GroupHomePage() {
             </p>
             <div className="flex items-center gap-2">
               <p className="text-sm text-default-500">
-                {upcomingEvent.participation?.filter((p) => p.status === "accepted")
-                  .length || 0}{" "}
+                {upcomingEvent.participation?.filter(
+                  (p) => p.status === "accepted",
+                ).length || 0}{" "}
                 Teilnehmer
               </p>
             </div>
@@ -353,10 +357,11 @@ export default function GroupHomePage() {
             {groupBadges.map((badge) => (
               <div
                 key={badge.id}
-                className={`flex flex-col items-center text-center p-3 rounded-lg ${badge.earned
-                  ? "bg-primary-50 border-2 border-primary-200"
-                  : "bg-default-100 opacity-60"
-                  }`}
+                className={`flex flex-col items-center text-center p-3 rounded-lg ${
+                  badge.earned
+                    ? "bg-primary-50 border-2 border-primary-200"
+                    : "bg-default-100 opacity-60"
+                }`}
               >
                 <div className="text-3xl mb-1">{badge.icon}</div>
                 <p className="text-xs font-medium">{badge.name}</p>
